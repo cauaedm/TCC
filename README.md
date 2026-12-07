@@ -122,7 +122,7 @@ Cada decisão e a fonte que a sustenta, ou a falta dela, estão em [`REFERENCIAS
   em Puri e Zarutskie (2012, Tabela IV), firmas com VC crescem 2,87 vezes mais que firmas pareadas sem
   VC em 5 anos (`python calibracao_gamma.py --seeds 12`: γ = 1 dá 1,73 ± 0,25; γ = 2 dá 3,73 ± 0,85;
   γ = 3 dá 3,17 ± 0,67). Antes γ = 1 era calibrado pelo TVPI (~1,8x), o resultado estudado, o que era
-  circular. Com γ = 3 o TVPI do cenário real sobe para ~3,8x (4 sementes): acima dos retornos da
+  circular. Com γ = 3 o TVPI do cenário real sobe para 3,7x (v2, 12 sementes): acima dos retornos da
   literatura, ver B-039.
 * **Mesma economia inicial.** O burn-in usa sempre os juros de jan/2019, em todo cenário. Só a
   trajetória posterior muda, então as diferenças entre cenários não vêm de economias iniciais distintas.
@@ -134,7 +134,7 @@ Cada decisão e a fonte que a sustenta, ou a falta dela, estão em [`REFERENCIAS
 * **Ganho pós-saída.** `gamma_half_life` (meses) faz o ganho do VC decair após IPO/M&A em vez de
   sumir. O padrão 0 (some na saída) é o usado nos resultados. E5 mostra que a conclusão sobre o IPO
   não depende disso.
-* **Validação.** Correlação de 0,86 (log) entre o investido por ano no modelo e na Dealroom
+* **Validação.** Correlação de 0,84 (log; 0,86 na v1) entre o investido por ano no modelo e na Dealroom
   (`figuras/vc_ciclo_real_x_modelo.png`). É parcialmente circular, porque a oferta foi estimada
   com os mesmos dados.
 * **O que ainda não é brasileiro.** Agentes e firmas usam os parâmetros genéricos de Axtell.

@@ -1,127 +1,140 @@
 # O que mata o empreendedor, o que o governo deve olhar e o que é melhor para os fundos
 
 Resultados do modelo de Axtell (1999) estendido com capital de risco, cláusulas de term sheet e
-juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 456 simulações + 48 de robustez (504 linhas em `resultados/v1/resultados_vc.csv`), 12 sementes
-por configuração, diferenças pareadas por semente. Números entre parênteses são t (com 12 sementes, |t| > 2,2 ~ 5%; o * de `analise_vc.md` usa o p de cada célula).
-Tabelas completas: `resultados/v1/analise_vc.md`. Dados brutos: `resultados/v1/resultados_vc.csv`.
+juros reais (Selic e Fed Funds, jan/2019 a nov/2026). **Versão v2** (código `de4915e`, tag
+`resultados-v2`): 504 simulações, 12 sementes por configuração, diferenças pareadas por semente.
+Entre parênteses, a estatística t. † = sobrevive à correção de Benjamini-Hochberg (FDR 5%) entre
+todas as células do experimento; só os efeitos com † são tratados como resultado.
+Tabelas completas: `resultados/analise_vc.md`. Dados brutos: `resultados/resultados_vc.csv`.
+A versão anterior (v1, antes das correções da banca) está em `resultados/v1/`.
 
-> **Aviso da banca (2026-12-07).** Conclusões ainda não revistas; ver `banca/PENDENCIAS.md`.
-> (1) Com correção de Benjamini-Hochberg (FDR 5%, marca † em `analise_vc.md`), deixam de ser
-> significativos: comuns −27% e −24% (seção 1), o TVPI da 1x participativa, todo o `selic_smooth`
-> (a "dose e resposta" da seção 2) e o TVPI/comuns do "playbook 2021" (seção 3). (B-011)
-> (2) As linhas "2x participativa" e "1x participativa" usam antidiluição `none` contra a referência
-> `wa`; com `wa`, os comuns da 2x participativa caem −17% (t = −1,6, n.s.). (B-009)
-> (3) Os cenários de Selic mudam quantos meses a janela de IPO fica aberta (real 34, smooth 16,
-> fixa 0, baixa 45), o que confunde volatilidade com o canal de saída. Teste com 8 sementes
-> (`banca/teste_b001_janela_ipo.py`): com a janela sempre fechada, Selic fixa dá produção +3,9%
-> (t = 0,8) em vez de +17,8% (t = 3,9), e Selic −4 p.p. dá −1,9% (t = −0,2) em vez de −13,4%.
-> O efeito da seção 2 parece vir do canal de IPO, não da volatilidade. (B-001, REQUER RERODAR E2)
-> (4) IPO: em E5b o DPI sobe só +0,03 (t = 1,0); em E5a os scale-ups caem −0,19 (t = −2,5). (B-010)
-> (5) `resultados_vc.csv` foi gerado antes da correção B-019 (firma com caixa residual de ~1e-14
-> recebia um mês extra de salários). O código atual não reproduz o CSV: REQUER RERODAR E1–E5.
-> (6) "Recusas" conta firma-mês, não firmas: na semente 1, 102 recusas vêm de 5 firmas (uma
-> recusa 49 meses seguidos). O "2,5 a 3 vezes mais recusas" da seção 1 mede duração, não frequência. (B-026)
-> (7) Parâmetros trocados para os valores das fontes (`REFERENCIAS.md`): `q_ma` 0,01 → 0,0043 (Cochrane
-> 2005), piso do fundador 0,15 → 0,11 (Broughman e Fried 2018) e `gamma` 1 → 3 (Puri e Zarutskie 2012).
-> Os números abaixo são do código da tag `resultados-v1` e não valem para o código atual.
-> REQUER RERODAR E1–E5. (B-036, B-037, B-038)
+**O que mudou da v1 para a v2.** Correção do caixa residual (B-019) e três parâmetros trocados pelos
+valores das fontes (`REFERENCIAS.md`): M&A de 1% para 0,43% ao mês (Cochrane 2005), piso do fundador
+de 15% para 11% (Broughman e Fried 2018) e smart money γ de 1 para 3 (Puri e Zarutskie 2012).
+
+> **Ressalvas abertas** (`banca/PENDENCIAS.md`):
+> * **B-039.** Com γ = 3 o TVPI da referência é 3,7x, alto em relação aos retornos de VC da
+>   literatura. Leia o TVPI só como comparação entre cenários. O DPI (dinheiro de volta) depende
+>   menos da marcação a mercado.
+> * **B-001.** Os cenários de Selic mudam por quantos meses a janela de IPO fica aberta, e o ganho do
+>   VC some na saída. Na v2 esse canal domina a seção 2 (ver abaixo).
+> * **B-027.** Em E1, E3 e E4 a configuração vale desde o burn-in: as linhas comparam regimes de
+>   longo prazo, não o mesmo boom com outra regra.
+> * **B-026.** "Recusas" conta firma-mês, não firmas.
 
 ## Achado central
 
-**No modelo, o boom de 2020–22 não fez estrago por causa de uma cláusula. Fez por causa do tamanho
-do cheque.** Aportes grandes a preço inflado reduzem scale-ups, produção e bem-estar, e também pioram
-o retorno do fundo. Disciplina de preço com cheques menores melhora **ao mesmo tempo** o fundo, o
-fundador e a economia: nessa dimensão não há trade-off. As cláusulas duras fazem outra coisa:
-**transferem** valor do fundador para o fundo sem mudar a economia real.
+**Cheques grandes reduzem a economia real; cláusulas duras só transferem valor.** Os dois resultados
+se mantêm da v1 para a v2. O que **não** se manteve: na v1, o cheque grande também piorava o retorno
+do fundo ("não há trade-off"). Na v2 o TVPI sobe com o cheque grande. **Há trade-off**: o que é
+bom para o retorno no papel do fundo é ruim para scale-ups e produção.
 
-O mecanismo é o de Axtell somado a uma ideia antiga de finanças corporativas (o custo de agência do
-fluxo de caixa livre, Jensen 1986). O caixa do aporte vira renda dos membros que não depende do
-esforço de cada um. Isso reduz o esforço (efeito renda), atrai agentes que preferem lazer e acelera
-o free-riding que, em Axtell, já é o que derruba as firmas grandes.
+O mecanismo é o de Axtell somado ao custo de agência do fluxo de caixa livre (Jensen 1986). O caixa
+do aporte vira renda dos membros que não depende do esforço de cada um. Isso reduz o esforço (efeito
+renda), atrai agentes que preferem lazer e acelera o free-riding que, em Axtell, já derruba as
+firmas grandes.
 
 ## 1. Qual cláusula mata o empreendedor?
 
 Referência: preferência 1x não participativa com antidiluição weighted average (padrão de mercado).
+Todas as linhas abaixo mantêm `wa`, exceto onde diz ratchet (corrige B-009).
 
-| Configuração | Valor dos comuns (fundador e equipe) | TVPI do fundo | Firmas com comuns = 0 | Produção | Scale-ups |
-|---|---|---|---|---|---|
-| 2x participativa + full ratchet | **−27%** (−3,2) | **+0,47** (+4,4) | **+11 p.p.** (+10,7) | 0 (−0,1) | 0 (−0,3) |
-| 2x participativa | −24% (−2,9) | +0,40 (+4,0) | +12 p.p. (+10,3) | 0 (−1,0) | 0 (−0,8) |
-| 1x participativa | 0 (−1,1) | +0,29 (+2,7) | 0 (+1,7) | 0 | 0 |
-| full ratchet (1x) | 0 (−1,0) | 0 (−0,5) | 0 | 0 | 0 |
+| Configuração | Valor dos comuns | TVPI | DPI | Firmas com comuns = 0 | Produção | Scale-ups |
+|---|---|---|---|---|---|---|
+| 2x participativa + full ratchet | **−15%** (−5,0)† | **+0,75** (+7,1)† | +0,42 (+3,1)* | **+9 p.p.** (+6,3)† | 0 (−1,0) | 0 (+0,1) |
+| 2x participativa | **−14%** (−3,9)† | **+0,65** (+3,7)† | +0,38 (+2,8)* | **+10 p.p.** (+8,9)† | 0 (+0,3) | 0 (−0,6) |
+| 1x participativa | −8% (−2,1) | +0,30 (+1,7) | +0,19 (+1,3) | 0 (−0,4) | 0 | 0 |
+| full ratchet (1x) | −6% (−1,9) | −0,26 (−1,8) | −0,20 (−1,6) | 0 (+1,3) | 0 | 0 |
 
-* **A que mais tira do fundador é a preferência 2x participativa**, pior ainda com full ratchet: um
-  quarto do valor dos comuns vai para o fundo. Mas, no modelo, isso é **transferência, não
+* **A que mais tira do fundador é a preferência 2x participativa**: cerca de 15% do valor dos comuns
+  vai para o fundo (na v1, 24–27%, sem sobreviver ao BH; na v2 sobrevive). É **transferência, não
   destruição**: produção, scale-ups e bem-estar não mudam.
-* **A preferência 2x deixa 62% das investidas com ações comuns valendo zero** (contra 51%). Na vida
-  real, opção de ação que vale zero não retém ninguém. O canal de incentivo do modelo (`rho`) é
-  fraco, então esse efeito provavelmente está **subestimado** aqui.
-* **A full ratchet faz o fundador fugir do down round**: as recusas de rodada sobem 2,5 a 3 vezes
-  (+5 a +6) e os down rounds caem 26–35% (−4,6 a −9,0). É o que a imprensa registrou no Brasil em
-  2022: nenhum down round público relevante, rodadas adiadas e demissões para esticar o caixa. O
-  modelo **reproduz esse comportamento sem ter sido calibrado para ele**.
-* **O que mata a firma não é cláusula, é cheque grande a preço inflado** (seção 3).
+* **A preferência 2x deixa ~10 p.p. a mais de investidas com ações comuns valendo zero** (46%
+  contra 36%). Opção de ação que vale zero não retém ninguém; o canal de incentivo do modelo (`rho`)
+  é fraco, então esse efeito provavelmente está **subestimado**.
+* **A full ratchet faz o fundador fugir do down round**: as recusas sobem +100 firma-mês (+3,8)† e
+  os down rounds caem 25% (−2,8, sem †). Com 2x participativa + ratchet: recusas +93 (+4,8)†. É o
+  "evitar down round" que a imprensa registrou no Brasil em 2022, e o modelo não foi calibrado para
+  isso. Como recusas contam firma-mês (B-026), o resultado mede também quanto tempo as firmas ficam
+  presas, não só quantas recusam.
 
 ## 2. Qual indicador o governo deve controlar?
 
-Todos os cenários partem da mesma economia em jan/2019. Só muda a trajetória dos juros dali em diante.
+Todos os cenários partem da mesma economia em jan/2019 (testado em `testes/test_determinismo.py`).
 
-| Contrafactual (2019–2026) | Produção | Bem-estar | Scale-ups | TVPI | Valor dos comuns |
-|---|---|---|---|---|---|
-| Selic fixa na média (9,83%), sem oscilar | **+16%** (+4,8) | **+8,7%** (+4,9) | 0 | 0 | 0 |
-| Selic com metade da oscilação, mesma média | +7% (+2,7) | +3,5% (+2,7) | +7% (+2,2) | 0 | 0 |
-| Selic 4 p.p. mais baixa o tempo todo | −14% (−6,6) | −4,8% (−4,4) | −21% (−5,4) | 0 | 0 |
-| Fed Funds fixo na média, sem o ciclo americano | 0 | 0 | 0 | **+0,32** (+2,8) | **+39%** (+3,7) |
-| Janela de IPO sempre aberta | ~0 (robustez E5) | ~0 | ~0 | 0 | 0; DPI **+0,16 a +0,24** |
+| Contrafactual (2019–2026) | Produção | Bem-estar | Scale-ups | TVPI | DPI | Valor dos comuns |
+|---|---|---|---|---|---|---|
+| Janela de IPO sempre aberta | **−30%** (−19,3)† | −18% (−18,9)† | +10% (+5,7)† | +0,41 (+4,7)† | **+1,67** (+16,3)† | +9% (+3,5)† |
+| Selic fixa na média (9,83%) | **+50%** (+17,9)† | +31% (+19,0)† | 0 (−0,2) | 0 (+1,4) | −1,00 (−3,8)† | +58% (+3,9)† |
+| Selic com metade da oscilação | +16% (+8,1)† | +10% (+8,2)† | +15% (+4,6)† | 0 (+1,9) | 0 | +14% (+2,6) |
+| Selic 4 p.p. mais baixa | **−32%** (−18,0)† | −18% (−16,7)† | −26% (−9,4)† | 0 (+1,4) | +0,73 (+6,5)† | +9% (+2,0) |
+| Fed Funds fixo na média | 0 (+1,7) | 0 (+1,3) | 0 (−0,9) | **+1,26** (+7,6)† | +0,44 (+3,0)† | **+53%** (+10,0)† |
 
-* **A volatilidade da Selic, não o nível.** Com a mesma Selic média, tirar metade da oscilação dá
-  +7% de produção, e tirar toda dá +16%. Há dose e resposta. O que destrói valor é a
-  imprevisibilidade: valuations sobem com o juro a 2% e desabam a 13,75%, e as firmas financiadas no
-  pico ficam presas a preferências acima do que valem (pico de 62% em 2022, que não foi calibrado).
-* **Juro baixo não ajuda por esse canal.** A Selic 4 p.p. menor *reduz* scale-ups em 21%, porque mais
-  dinheiro barato vira cheques maiores (seção 3). **Cuidado**: o modelo só tem o canal do VC. Não tem
-  crédito bancário, demanda nem câmbio. Isso **não** é recomendação de juro alto. A leitura correta é
-  que liquidez abundante, sozinha, não cria empresas melhores e pode piorar a alocação.
-* **O juro que mais pesa no VC brasileiro é o americano.** Nos dados, o Fed explica cerca de 4 vezes
-  mais a queda de 2021 a 2023 do que a Selic (regressão abaixo). No modelo, o ciclo do Fed atinge o
-  retorno dos fundos e o patrimônio dos fundadores, não a economia real. O governo não controla o
-  Fed, mas pode reduzir a dependência de capital estrangeiro "turista" com capital doméstico de longo
-  prazo. Isso é interpretação, não resultado do modelo.
-* **Janela de IPO aberta** antecipa caixa aos investidores (DPI +0,16 a +0,24), mas quase não muda a
-  economia real. O primeiro resultado (produção −7%) era artefato e foi descartado no teste E5.
+* **Os resultados da Selic não podem ser lidos como "volatilidade, não nível".** Na v2 o canal de
+  IPO domina: abrir a janela sempre derruba a produção em 30%, porque a firma que sai por IPO perde o
+  ganho de produtividade do VC (γ = 3, que some na saída). Os cenários de Selic mudam por quanto
+  tempo a janela fica aberta: fixa na média (9,83%), nunca abre e a produção sobe 50%; 4 p.p. mais
+  baixa, abre mais e a produção cai 32%. O padrão é o do canal de IPO (B-001), não o de
+  volatilidade. Com γ decaindo depois da saída (E5a, meia-vida de 36 meses), o efeito da janela
+  aberta cai para −2% (−3,3)†; com meia-vida de 120 meses (E5b), −0,7% (−2,3), sem †. **Conclusão
+  sobre a Selic suspensa** até rerodar E2 com a janela fixa (B-001) e decidir o que acontece com o
+  ganho do VC na saída.
+* **O juro que mais pesa no fundo é o americano, e esse resultado se mantém.** Sem o ciclo do Fed, o
+  TVPI sobe +1,26 (+7,6)†, o DPI +0,44 (+3,0)† e o valor dos comuns +53% (+10,0)†, sem efeito na
+  produção. O Fed Funds não mexe na janela de IPO (que depende só da Selic), então esse resultado não
+  sofre do problema acima. O governo não controla o Fed, mas pode reduzir a dependência de capital
+  estrangeiro "turista" com capital doméstico de longo prazo. Isso é interpretação, não resultado do
+  modelo.
 
 ## 3. O que é melhor para os fundos?
 
-Referência: prêmio de valuation kappa = 1 (paga mais quando sobra dinheiro) e compra de 20% por rodada.
+Referência: prêmio de valuation κ = 1 (paga mais quando sobra dinheiro) e compra de 20% por rodada.
 
 | Estratégia | TVPI | DPI | Valor dos comuns | Scale-ups | Produção | Bem-estar |
 |---|---|---|---|---|---|---|
-| **Sem prêmio + cheques pequenos (f = 10%)** | **+0,35** (+3,2) | **+0,43** (+8,4) | **+36%** (+3,4) | **+16%** (+3,7) | **+15%** (+4,5) | **+8%** (+5,0) |
-| Sem prêmio, f = 20% | +0,22 (+2,2) | +0,23 (+2,9) | +16% (+2,0) | +8% (+3,1) | +3% (+1,6) | +2% (+1,8) |
-| Cheques grandes (f = 35%) | 0 (−0,5) | 0 | 0 | **−34%** (−9,6) | **−11%** (−6,5) | **−7%** (−9,0) |
-| **"Playbook 2021": prêmio alto + cheques grandes** | **−0,23** (−2,2) | −0,13 (−1,7) | **−24%** (−2,2) | **−36%** (−9,3) | **−18%** (−10,1) | **−11%** (−12,7) |
+| **Sem prêmio, f = 20%** | **+0,69** (+4,2)† | **+0,83** (+6,0)† | **+21%** (+5,0)† | 0 (−1,8) | 0 (+1,9) | 0 (+1,7) |
+| Sem prêmio + cheques pequenos (f = 10%) | −0,34 (−2,7)† | +0,48 (+4,3)† | 0 (+0,0) | −9% (−2,7)† | **+10%** (+5,6)† | +6% (+4,8)† |
+| Cheques grandes (f = 35%) | +0,81 (+4,0)† | −0,34 (−2,2) | +26% (+4,6)† | **−24%** (−8,6)† | **−10%** (−4,5)† | −8% (−5,3)† |
+| **"Playbook 2021": prêmio alto + cheques grandes** | +0,94 (+3,7)† | −0,29 (−1,5) | +32% (+3,6)† | **−29%** (−8,3)† | **−17%** (−7,1)† | **−12%** (−8,1)† |
 
-* **A melhor estratégia é não pagar prêmio quando sobra dinheiro e investir em cheques menores, em
-  etapas.** TVPI de 1,63x contra 1,28x, e **DPI de 1,0x contra 0,58x**: o dinheiro volta de
-  verdade, não fica só no papel. É a única dimensão em que fundo, fundador e economia ganham juntos.
-* **O "playbook de 2021"** (cheques gigantes a valuations inflados para conseguir alocar o dinheiro)
-  é o pior em todas as métricas, inclusive para o próprio fundo. É o fenômeno que motivou
-  este trabalho, e o modelo o reproduz.
-* **Preferência participativa e 2x aumentam o TVPI** (+0,29 a +0,47), mas à custa do fundador. O
-  modelo não tem reputação: fundadores bons evitando fundos agressivos poderia anular esse ganho.
+* **Não pagar prêmio quando sobra dinheiro é a melhor estratégia para o fundo**: TVPI de 4,4x contra
+  3,7x e DPI de 2,7x contra 1,9x, sem custo para a economia. É a única linha sem perdedor.
+* **O "playbook de 2021"** (cheques gigantes a valuations inflados) é o pior para a economia: −29%
+  de scale-ups e −17% de produção. Para o fundo, o TVPI no papel sobe, mas o DPI não (−0,29, sem †):
+  o ganho é marcação, não dinheiro devolvido. Na v1 o playbook também piorava o TVPI; na v2 não, e
+  essa parte do "achado central" da v1 foi retirada.
+* **Cheques pequenos** melhoram produção (+10%) e bem-estar (+6%), mas reduzem scale-ups (−9%) e o
+  TVPI (−0,34). O trade-off entre crescer poucas firmas e espalhar o capital aparece aqui.
+* **Preferência participativa e 2x aumentam o TVPI** (+0,65 a +0,75), à custa do fundador (seção 1).
+  O modelo não tem reputação: fundadores bons evitando fundos agressivos poderiam anular esse ganho.
+
+## O que se manteve da v1 para a v2
+
+| Resultado | v1 | v2 |
+|---|---|---|
+| Cláusulas duras transferem valor sem mudar a economia | sim (comuns −24% a −27%, sem †) | **sim, com †** (−14% a −15%) |
+| Full ratchet aumenta recusas | sim | **sim** (†) |
+| Cheque grande reduz scale-ups e produção | sim | **sim** (†) |
+| Cheque grande também piora o fundo ("sem trade-off") | sim | **não**: TVPI sobe, DPI não muda |
+| Sem prêmio + cheque pequeno melhora tudo | sim | **não**: produção sobe, TVPI e scale-ups caem |
+| Ciclo do Fed atinge fundo e fundador, não a economia | sim | **sim** (†) |
+| Volatilidade da Selic, não o nível | sim | **suspenso**: dominado pelo canal de IPO (B-001) |
+| Selic baixa reduz scale-ups | sim (−21%) | sim (−26%), mas com o mesmo problema da janela de IPO |
 
 ## Validação e o que é emergente
 
 * **Replicação de Axtell**: o expoente da distribuição de tamanho fica em −2,38 ± 0,22, contra −2,28
   no artigo (ordem de atualização de Furtado et al.).
-* **Ciclo de VC**: correlação de 0,86 (em log) entre o investido por ano no modelo e na Dealroom, com
-  o pico em 2021 e o colapso em 2023. Isso é **parcialmente circular**: a oferta de capital foi
-  estimada com esses dados. O modelo subestima o pico (2,4x contra 3,9x) e exagera o colapso.
-* **Emergente, sem calibração**: (a) o pico de firmas com comuns zerados em **2022**, um ano depois do
-  pico de aportes, que é a ressaca dos valuations de 2021; (b) a fuga do down round com full ratchet;
-  (c) o cheque grande prejudicando o próprio fundo.
+* **Ciclo de VC**: correlação de 0,84 (em log, v2; 0,86 na v1) entre o investido por ano no modelo e
+  na Dealroom, com o pico em 2021. Isso é **parcialmente circular**: a oferta de capital foi estimada
+  com esses dados, e o ponto de 2019 coincide por construção (B-031). O modelo subestima o pico
+  (2,4x contra 3,9x) e exagera o colapso (0,15x contra 0,65x em 2023).
+* **Smart money calibrado por fonte externa**: γ = 3 reproduz o crescimento relativo de firmas com VC
+  de Puri e Zarutskie (2012) (`analise/calibracao_gamma.py`), em vez de ser ajustado pelo TVPI.
+* **Emergente, sem calibração**: (a) a fuga do down round com full ratchet; (b) o cheque grande
+  reduzindo scale-ups e produção.
 * **Oferta de capital estimada**: `log(VC) = 1,29 − 0,049·Selic − 0,334·FedFunds + 0,226·t`,
-  2017–2025, n = 9, R² = 0,79. São nove pontos: indicação, não prova.
+  2017–2025, n = 9, R² = 0,79. São nove pontos: indicação, não prova (script ausente, B-004).
 
 ## Limites (o que dizer à banca)
 
@@ -130,18 +143,17 @@ Referência: prêmio de valuation kappa = 1 (paga mais quando sobra dinheiro) e 
 2. **O mecanismo central é uma hipótese.** O caixa do aporte entra como renda igual para todos,
    independente do esforço. Se na vida real o caixa fosse sempre atrelado a metas, o efeito do
    "dinheiro demais" seria menor.
-3. **Smart money (γ = 1) foi calibrado** para dar TVPI ~1,8x com juros estáveis. Sem ele o VC só
-   transfere caixa.
-4. **Só o canal do VC.** Sem crédito, demanda, câmbio ou setor público. As conclusões sobre a Selic
-   valem só para esse canal.
-5. **As firmas ainda não são brasileiras.** Os agentes usam os parâmetros de Axtell. Calibrar com a
+3. **O ganho do VC some na saída.** Com γ = 3, essa hipótese pesa muito: é o que faz a janela de IPO
+   derrubar a produção. Os resultados de juros dependem dela (E5).
+4. **Retorno alto demais.** O TVPI da referência (3,7x) está acima da literatura (B-039). Um só
+   parâmetro (γ) não acerta crescimento e retorno ao mesmo tempo.
+5. **Só o canal do VC.** Sem crédito, demanda, câmbio ou setor público.
+6. **As firmas ainda não são brasileiras.** Os agentes usam os parâmetros de Axtell. Calibrar com a
    RAIS é o próximo passo.
-6. A mortalidade das investidas está **censurada** (muitas ainda vivas em nov/2026). Por isso as
+7. A mortalidade das investidas está **censurada** (muitas ainda vivas em nov/2026). Por isso as
    conclusões usam valor, scale-ups e produção, não a mortalidade.
 
 ## Como transformar isso em tese testável com dados brasileiros
-
-O modelo gera previsões que dá para checar fora dele:
 
 * **P1 (cheque):** startups cuja rodada é grande em relação ao seu tamanho (aporte por funcionário)
   devem ter **menor** crescimento posterior de emprego e produtividade. Dados: Distrito, Crunchbase
@@ -149,8 +161,6 @@ O modelo gera previsões que dá para checar fora dele:
 * **P2 (safra):** as safras de 2021 devem ter mais down rounds adiados, recusas e demissões, e
   menos saídas, do que as de 2018–2019, mesmo controlando o setor.
 * **P3 (cláusulas):** com full ratchet, menos down rounds e mais rodadas-ponte ou notas conversíveis.
-  Dados: term sheets ou documentos societários, que são difíceis de obter (pode começar com
-  entrevistas com advogados de VC).
 * **P4 (juros):** a sensibilidade dos valuations brasileiros ao Fed Funds deve ser maior que à
   Selic, em dados mensais de rodadas.
 
@@ -169,9 +179,9 @@ python -m analise.figuras_vc
 ```
 
 ```powershell
-python -m analise.viz_experimentos
+python -m analise.figuras_deck
 ```
 
 ```powershell
-python -m analise.viz3d --compare real selic_smooth
+python -m analise.calibracao_gamma --seeds 12
 ```
