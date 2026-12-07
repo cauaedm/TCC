@@ -70,6 +70,7 @@ uso do visualizador (não os dados). Para desligar: `python -m rerun analytics d
   uma firma com 10+ agentes vive ~7 períodos, curto demais para ciclos de VC.
 * **Oferta de capital.** `log(VC Brasil) = 1,29 − 0,049·Selic − 0,334·FedFunds + 0,226·t`
   (Dealroom, BCB e FRED, 2017 a 2025, n = 9, R² = 0,79). Frágil, mas é o que os dados públicos permitem.
+  O modelo usa só as semi-elasticidades dos juros: a tendência (+0,226/ano) fica de fora de B(t).
 * **Valor da firma.** Múltiplo de Gordon `m = 1/(Selic + 4%)`.
 * **Smart money.** Uma firma investida produz com `b·(1+γ)`, γ = 1, calibrado para TVPI ~1,8x nas
   coortes com juros estáveis. Sem isso o VC só transfere caixa e o TVPI fica em 0,36x.

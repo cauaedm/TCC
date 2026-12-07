@@ -13,6 +13,7 @@ O que se acrescenta:
   Coeficientes estimados por log(VC Brasil) ~ Selic + Fed Funds + tendência, 2017 a 2025
   (Dealroom, BCB, FRED; n = 9, R2 = 0.79). Quando sobra dinheiro, os fundos pagam um prêmio de
   valuation pi = kappa * max(0, B/B0 - 1). É o "dinheiro demais infla o valuation".
+  A tendência da regressão (+0.226 por ano) NÃO entra em B(t): o orçamento só responde aos juros.
 * Rodadas. O fundo compra uma fração f: aporte I = f/(1-f) * V_pre, com V_pre = m*O*(1+pi).
   O caixa entra na firma e é queimado em T períodos como renda extra dos membros (salários).
   Quando o caixa está perto do fim, a firma pede nova rodada. Rodada a preço menor que o
