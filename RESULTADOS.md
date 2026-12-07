@@ -1,7 +1,7 @@
 # O que mata o empreendedor, o que o governo deve olhar e o que é melhor para os fundos
 
 Resultados do modelo de Axtell (1999) estendido com capital de risco, cláusulas de term sheet e
-juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 540 simulações + 48 de robustez, 12 sementes
+juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 456 simulações + 48 de robustez (504 linhas em `resultados_vc.csv`), 12 sementes
 por configuração, diferenças pareadas por semente. Números entre parênteses são t (|t| > 2,2 ~ 5%).
 Tabelas completas: `analise_vc.md`. Dados brutos: `resultados_vc.csv`.
 
@@ -84,8 +84,8 @@ Referência: prêmio de valuation kappa = 1 (paga mais quando sobra dinheiro) e 
   etapas.** TVPI de 1,63x contra 1,28x, e **DPI de 1,0x contra 0,58x**: o dinheiro volta de
   verdade, não fica só no papel. É a única dimensão em que fundo, fundador e economia ganham juntos.
 * **O "playbook de 2021"** (cheques gigantes a valuations inflados para conseguir alocar o dinheiro)
-  é o pior em todas as métricas, inclusive para o próprio fundo. Era o fenômeno que você descreveu,
-  e o modelo o reproduz.
+  é o pior em todas as métricas, inclusive para o próprio fundo. É o fenômeno que motivou
+  este trabalho, e o modelo o reproduz.
 * **Preferência participativa e 2x aumentam o TVPI** (+0,29 a +0,47), mas à custa do fundador. O
   modelo não tem reputação: fundadores bons evitando fundos agressivos poderia anular esse ganho.
 
