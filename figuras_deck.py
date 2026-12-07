@@ -27,7 +27,7 @@ plt.rcParams.update({
     "legend.frameon": False, "savefig.dpi": 200, "savefig.bbox": "tight", "savefig.facecolor": "white",
 })
 
-DF = pd.read_csv("resultados_vc.csv")
+DF = pd.read_csv("resultados_vc.csv").drop_duplicates(["exp", "config", "seed"], keep="last")
 REF = {"E1": "L=1.0 participating=False antidilution=wa", "E2": "scenario=real", "E3": "kappa=1.0 f=0.2"}
 
 

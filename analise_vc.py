@@ -49,7 +49,8 @@ def main():
     ap.add_argument("csv", nargs="?", default="resultados_vc.csv")
     ap.add_argument("--md", help="grava as tabelas em Markdown")
     args = ap.parse_args()
-    df = pd.read_csv(args.csv)
+    # experimentos_vc.py acrescenta ao CSV: uma rodada repetida substitui a anterior (mesma semente)
+    df = pd.read_csv(args.csv).drop_duplicates(["exp", "config", "seed"], keep="last")
     out = []
     for exp in REFERENCE:
         if (df["exp"] == exp).any():
