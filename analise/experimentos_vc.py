@@ -5,6 +5,7 @@
   E3 fundos:     disciplina de preço (kappa) e tamanho do cheque (f)
   E4 robustez:   piso do fundador e peso das ações na renda (rho)
   E5 robustez:   janela de IPO com o ganho do VC decaindo após a saída (meia-vida 36 e 120 meses)
+  E2c/E2o:       cenários de Selic com a janela de IPO sempre fechada / sempre aberta (B-001)
 
 Métricas na janela jan/2019 a nov/2026, coortes investidas nessa janela (com NAV no fim).
 Uso: python -m analise.experimentos_vc [E1 E2 E3 E4 E5a E5b] [--seeds 12]  (sem argumentos: todos)
@@ -32,6 +33,10 @@ EXPERIMENTS = {
     # robustez do E2/IPO: o ganho de produtividade do VC decai depois da saída em vez de sumir
     "E5a": [dict(scenario="real", gamma_half_life=36), dict(scenario="real", ipo_selic=1.0, gamma_half_life=36)],
     "E5b": [dict(scenario="real", gamma_half_life=120), dict(scenario="real", ipo_selic=1.0, gamma_half_life=120)],
+    # B-001: os cenários de Selic com a janela de IPO fixa (fechada / sempre aberta), para separar o
+    # efeito dos juros do canal de saída (a Selic decide por quantos meses a janela abre)
+    "E2c": [dict(scenario=s, ipo_selic=-1.0) for s in ("real", "selic_const", "selic_smooth", "selic_low")],
+    "E2o": [dict(scenario=s, ipo_selic=1.0) for s in ("real", "selic_const", "selic_smooth", "selic_low")],
 }
 METRICS = ["tvpi", "dpi", "death_rate", "exit_rate", "overhang_share", "common_mult",
            "refused", "down_rounds", "deals", "scaleups", "output", "utility"]

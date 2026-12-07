@@ -21,6 +21,8 @@ REFERENCE = {
     "E4": "antidilution=wa founder_floor=0.11",
     "E5a": "scenario=real gamma_half_life=36",
     "E5b": "scenario=real gamma_half_life=120",
+    "E2c": "scenario=real ipo_selic=-1.0",
+    "E2o": "scenario=real ipo_selic=1.0",
 }
 LEGACY_REFERENCE = {"E4": "antidilution=wa founder_floor=0.15"}  # resultados-v1 (antes da B-038)
 METRICS = [("tvpi", "TVPI fundo"), ("dpi", "DPI fundo"), ("common_mult", "comuns/entrada"),
