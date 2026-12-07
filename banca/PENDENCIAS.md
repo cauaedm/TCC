@@ -18,8 +18,16 @@ Detalhes de cada crítica no relatório da rodada em que foi criada (`banca/AAAA
 | B-011 | crítica | corrigida 2026-12-07 (análise); conclusões abertas | `analise_vc.py`, `RESULTADOS.md` | ~300 testes sem correção para múltiplas comparações. Com Benjamini-Hochberg, 23 de 116 células com * caem, entre elas comuns −27% (2x part. + ratchet), `selic_smooth` e o TVPI do "playbook 2021" |
 | B-012 | menor | corrigida 2026-12-07 | `axtell_vc.py:182` | Condição `f in members` sempre verdadeira |
 | B-013 | importante | decisão do autor | `axtell_vc.py:246` | Firma que fez IPO/M&A continua na economia e pode receber nova rodada "seed" como negócio novo (conta duas vezes em `deals` e nas coortes) |
-| B-014 | menor | aberta | `figuras_deck.py:29-40` | Duplica `REFERENCE` e `paired()` de `analise_vc.py`; os dois podem divergir |
+| B-014 | menor | corrigida 2026-12-07 | `figuras_deck.py:29-40` | Duplica `REFERENCE` e `paired()` de `analise_vc.py`; os dois podem divergir |
 | B-015 | menor | corrigida 2026-12-07 | `RESULTADOS.md` §3 | Texto em segunda pessoa ("que você descreveu") |
 | B-016 | menor | corrigida 2026-12-07 | `requirements.txt` | Faltavam `tabulate` (pandas `to_markdown`) e `scipy` |
 | B-017 | importante | decisão do autor (REQUER RERODAR tudo) | `axtell_vc.py:173,268` | Um único gerador aleatório para ativação e M&A: depois de 2019 os cenários consomem números diferentes e o pareamento por semente só preserva o burn-in. Geradores separados reduziriam a variância das diferenças |
 | B-018 | menor | aberta | `axtell_vc.py:348-351` | O teste "sem VC volta ao Axtell furtado: tamanho médio ~3,5" dá 2,81 e passa só porque a faixa é 2,4–4,5; a extensão não reduz ao modelo replicado (U_last começa em 0, 4% de ativação) |
+| B-019 | importante | corrigida 2026-12-07 (REQUER RERODAR E1–E5) | `axtell_vc.py:208-211` | `cash == 0.0` exato: o resíduo de ponto flutuante (~1e-14, em 46% dos casos) pagava um mês extra de salários sem dinheiro |
+| B-020 | menor | corrigida 2026-12-07 | `axtell_vc.py:81` | Docstring de `rate_path` errada sobre quais cenários mantêm a média |
+| B-021 | importante | decisão do autor (muda E1–E5) | `axtell_vc.py:9,171`, `README.md` | Múltiplo de Gordon com Selic nominal sobre produção real: em 2022, m = 5,6 (nominal) contra 9,1 (real) |
+| B-022 | menor | corrigida 2026-12-07 | `analise_vc.py:120` | Asterisco com t crítico fixo 2,2 (só vale com 12 sementes sem NaN); agora p < 5% com os g.l. da célula |
+| B-023 | importante | decisão do autor | `axtell_vc.py:221,248,266,315` | Rodadas com prêmio (1+π), mas saída e NAV sem: o prêmio nunca é recuperado, e "pagar caro piora o TVPI" fica em parte mecânico |
+| B-024 | menor | aberta | `axtell_vc.py:173` | Ativação com reposição: na segunda ativação no mês, "ficar" compara com `U_last` da firma anterior |
+| B-025 | menor | corrigida 2026-12-07 | `experimentos_vc.py:10` | Uso documentado sem E5a/E5b |
+| B-026 | importante | aberta (nota adicionada; muda métrica) | `axtell_vc.py:218-233`, `RESULTADOS.md` §1 | "Recusas" conta firma-mês: semente 1, 102 recusas de 5 firmas (uma com 49 meses). "2,5 a 3x mais recusas" mede duração |
