@@ -5,6 +5,19 @@ juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 456 simulações + 48 de r
 por configuração, diferenças pareadas por semente. Números entre parênteses são t (|t| > 2,2 ~ 5%).
 Tabelas completas: `analise_vc.md`. Dados brutos: `resultados_vc.csv`.
 
+> **Aviso da banca (2026-12-07).** Conclusões ainda não revistas; ver `banca/PENDENCIAS.md`.
+> (1) Com correção de Benjamini-Hochberg (FDR 5%, marca † em `analise_vc.md`), deixam de ser
+> significativos: comuns −27% e −24% (seção 1), o TVPI da 1x participativa, todo o `selic_smooth`
+> (a "dose e resposta" da seção 2) e o TVPI/comuns do "playbook 2021" (seção 3). (B-011)
+> (2) As linhas "2x participativa" e "1x participativa" usam antidiluição `none` contra a referência
+> `wa`; com `wa`, os comuns da 2x participativa caem −17% (t = −1,6, n.s.). (B-009)
+> (3) Os cenários de Selic mudam quantos meses a janela de IPO fica aberta (real 34, smooth 16,
+> fixa 0, baixa 45), o que confunde volatilidade com o canal de saída. Teste com 8 sementes
+> (`banca/teste_b001_janela_ipo.py`): com a janela sempre fechada, Selic fixa dá produção +3,9%
+> (t = 0,8) em vez de +17,8% (t = 3,9), e Selic −4 p.p. dá −1,9% (t = −0,2) em vez de −13,4%.
+> O efeito da seção 2 parece vir do canal de IPO, não da volatilidade. (B-001, REQUER RERODAR E2)
+> (4) IPO: em E5b o DPI sobe só +0,03 (t = 1,0); em E5a os scale-ups caem −0,19 (t = −2,5). (B-010)
+
 ## Achado central
 
 **No modelo, o boom de 2020–22 não fez estrago por causa de uma cláusula. Fez por causa do tamanho
