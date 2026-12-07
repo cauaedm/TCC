@@ -1,0 +1,91 @@
+# Formação de firmas, capital de risco e juros: Axtell (1999) aplicado ao Brasil
+
+Código do TCC (Ciência da Computação, IC/UFRJ). Primeiro replica o modelo baseado em agentes de
+formação endógena de firmas de Axtell (1999, Santa Fe Institute). Depois o estende com fundos de
+venture capital, cláusulas de term sheet e a trajetória real da Selic e do juro americano
+(2019 a 2026).
+
+## Estrutura
+
+| Arquivo | O que faz |
+|---|---|
+| `axtell_firms.py` | Replicação de Axtell (1999). `--schedule literal` (texto do artigo) ou `furtado` (ordem de atualização da replicação do IPEA). `--check` confere números analíticos do artigo |
+| `axtell_vc.py` | Extensão: fundos, rodadas, preferência de liquidação, antidiluição, piso do fundador, IPO/M&A, Selic e Fed Funds reais. `python axtell_vc.py` roda os testes |
+| `experimentos_vc.py` | Experimentos E1 (cláusulas), E2 (juros contrafactuais), E3 (estratégia do fundo), E4 e E5 (robustez), em paralelo, com várias sementes → `resultados_vc.csv` |
+| `analise_vc.py` | Diferenças pareadas por semente contra a referência de cada experimento → `analise_vc.md` |
+| `RESULTADOS.md` | **Conclusões**: qual cláusula, qual indicador, qual estratégia de fundo, limites |
+| `viz3d.py` | Visualizador 3D ao vivo (Rerun): a "cidade das firmas", com agentes em órbita, aportes, liquidez e Selic como fatores visuais |
+| `viz_experimentos.py` | Figuras 3D interativas dos experimentos (Plotly) → `figuras/experimentos_3d.html` |
+| `figuras_vc.py` | Validação: ciclo de VC do modelo x Dealroom (também grava `figuras/vc_ciclo_anual.csv`) |
+| `figuras_deck.py` | Gráficos da apresentação, com IC de 95% pareado → `figuras/deck/*.png` (rodar depois de `figuras_vc.py`) |
+| `test_determinismo.py` | Garante que visualizar não altera a simulação |
+| `resultados_replicacao.csv` | Replicação: 5 sementes x 2 ordens de atualização |
+
+Os dados ficam em `../Dados`: Selic meta (BCB, série 432), Fed Funds (FRED) e os dados suplementares de Tang e Javeed (2023).
+
+## Como rodar
+
+```powershell
+pip install -r requirements.txt
+```
+
+```powershell
+python axtell_vc.py
+```
+
+```powershell
+python experimentos_vc.py E1 E2 E3 E4 E5a E5b --seeds 12
+```
+
+```powershell
+python analise_vc.py --md analise_vc.md
+```
+
+```powershell
+python figuras_vc.py
+```
+
+```powershell
+python viz_experimentos.py
+```
+
+```powershell
+python viz3d.py --compare real selic_const
+```
+
+```powershell
+python viz3d.py --set antidilution=ratchet L=2 --save ratchet.rrd
+```
+
+O visualizador reexecuta a simulação com a mesma semente e configuração dos experimentos, ao vivo.
+Um `.rrd` gravado abre com `python -m rerun arquivo.rrd`. O Rerun envia estatísticas anônimas de
+uso do visualizador (não os dados). Para desligar: `python -m rerun analytics disable`.
+
+## Decisões de modelagem e calibração
+
+* **Ordem de atualização.** O texto de Axtell (1999) não especifica quando o estado das firmas é
+  atualizado. A leitura literal dá expoente −2,88 ± 0,21. A ordem de Furtado et al. (IPEA) dá
+  −2,38 ± 0,22, contra −2,28 no artigo. A extensão usa a de Furtado.
+* **Tempo.** 1 período = 1 mês, 4% dos agentes ativados por mês (Axtell 2013). No caso base de 1999,
+  uma firma com 10+ agentes vive ~7 períodos, curto demais para ciclos de VC.
+* **Oferta de capital.** `log(VC Brasil) = 1,29 − 0,049·Selic − 0,334·FedFunds + 0,226·t`
+  (Dealroom, BCB e FRED, 2017 a 2025, n = 9, R² = 0,79). Frágil, mas é o que os dados públicos permitem.
+* **Valor da firma.** Múltiplo de Gordon `m = 1/(Selic + 4%)`.
+* **Smart money.** Uma firma investida produz com `b·(1+γ)`, γ = 1, calibrado para TVPI ~1,8x nas
+  coortes com juros estáveis. Sem isso o VC só transfere caixa e o TVPI fica em 0,36x.
+* **Mesma economia inicial.** O burn-in usa sempre os juros de jan/2019, em todo cenário. Só a
+  trajetória posterior muda, então as diferenças entre cenários não vêm de economias iniciais distintas.
+* **Ganho pós-saída.** `gamma_half_life` (meses) faz o ganho do VC decair após IPO/M&A em vez de
+  sumir. O padrão 0 (some na saída) é o usado nos resultados. E5 mostra que a conclusão sobre o IPO
+  não depende disso.
+* **Validação.** Correlação de 0,86 (log) entre o investido por ano no modelo e na Dealroom
+  (`figuras/vc_ciclo_real_x_modelo.png`). É parcialmente circular, porque a oferta foi estimada
+  com os mesmos dados.
+* **O que ainda não é brasileiro.** Agentes e firmas usam os parâmetros genéricos de Axtell.
+  O próximo passo é calibrar com a RAIS (distribuição de tamanho e fluxos de trabalhadores).
+
+## Limites
+
+Modelo estilizado: as conclusões valem como **comparações entre cenários**, não como previsões de
+nível. 1.000 agentes não geram firmas do tamanho das reais. Os resultados sobre cláusulas dependem do
+canal de incentivo `rho` (testado em E4).

@@ -1,0 +1,77 @@
+"""Experimentos com axtell_vc.py. Cada configuração roda com várias sementes, em paralelo.
+
+  E1 cláusulas:  preferência L (1x, 2x), participativa ou não, antidiluição (none, wa, ratchet)
+  E2 indicador:  trajetórias contrafactuais de Selic e Fed Funds, janela de IPO
+  E3 fundos:     disciplina de preço (kappa) e tamanho do cheque (f)
+  E4 robustez:   piso do fundador e peso das ações na renda (rho)
+  E5 robustez:   janela de IPO com o ganho do VC decaindo após a saída (meia-vida 36 e 120 meses)
+
+Métricas na janela jan/2019 a nov/2026, coortes investidas nessa janela (com NAV no fim).
+Uso: python experimentos_vc.py [E1 E2 E3 E4] [--seeds 12]
+Saída: resultados_vc.csv (uma linha por rodada) e tabelas no terminal (média ± erro padrão).
+"""
+import argparse
+import csv
+import os
+from multiprocessing import Pool
+
+import numpy as np
+
+from axtell_vc import simulate_vc, summarize
+
+EXPERIMENTS = {
+    "E1": [dict(L=L, participating=pa, antidilution=ad)
+           for L in (1.0, 2.0) for pa in (False, True) for ad in ("none", "wa", "ratchet")],
+    "E2": [dict(scenario=s) for s in ("real", "selic_const", "selic_smooth", "selic_low",
+                                      "ff_const", "both_const")]
+          + [dict(scenario="real", ipo_selic=1.0)],  # janela de IPO sempre aberta
+    "E3": [dict(kappa=k, f=f) for k in (0.0, 1.0, 3.0) for f in (0.10, 0.20, 0.35)],
+    "E4": [dict(antidilution=ad, founder_floor=fl) for ad in ("wa", "ratchet") for fl in (0.0, 0.15, 0.30)]
+          + [dict(antidilution=ad, rho=rho) for ad in ("wa", "ratchet") for rho in (0.0, 0.03)],
+    # robustez do E2/IPO: o ganho de produtividade do VC decai depois da saída em vez de sumir
+    "E5a": [dict(scenario="real", gamma_half_life=36), dict(scenario="real", ipo_selic=1.0, gamma_half_life=36)],
+    "E5b": [dict(scenario="real", gamma_half_life=120), dict(scenario="real", ipo_selic=1.0, gamma_half_life=120)],
+}
+METRICS = ["tvpi", "dpi", "death_rate", "exit_rate", "overhang_share", "common_mult",
+           "refused", "down_rounds", "deals", "scaleups", "output", "utility"]
+
+
+def run(job):
+    exp, cfg, seed = job
+    ts, ledger = simulate_vc(seed=seed, **cfg)
+    return exp, cfg, seed, summarize(ts, ledger, from_t=0)
+
+
+def label(cfg):
+    return " ".join(f"{k}={v}" for k, v in cfg.items())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("exps", nargs="*", default=list(EXPERIMENTS))
+    ap.add_argument("--seeds", type=int, default=12)
+    ap.add_argument("--out", default="resultados_vc.csv")
+    args = ap.parse_args()
+    jobs = [(e, c, s) for e in args.exps for c in EXPERIMENTS[e] for s in range(1, args.seeds + 1)]
+    with Pool(os.cpu_count()) as pool:
+        res = pool.map(run, jobs, chunksize=1)
+
+    new = not os.path.exists(args.out)
+    with open(args.out, "a", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(["exp", "config", "seed"] + METRICS)
+        for e, c, s, m in res:
+            w.writerow([e, label(c), s] + [m[k] for k in METRICS])
+
+    for e in args.exps:
+        print(f"\n=== {e}  (média ± erro padrão, {args.seeds} sementes)")
+        print("config".ljust(42) + "".join(k[:11].rjust(13) for k in METRICS))
+        for c in EXPERIMENTS[e]:
+            R = np.array([[m[k] for k in METRICS] for e2, c2, _, m in res if e2 == e and c2 == c], float)
+            mu, se = np.nanmean(R, 0), np.nanstd(R, 0, ddof=1) / np.sqrt(len(R))
+            print(label(c)[:42].ljust(42) + "".join(f"{a:7.3f}±{b:<5.3f}" for a, b in zip(mu, se)))
+
+
+if __name__ == "__main__":
+    main()
