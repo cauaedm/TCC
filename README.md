@@ -65,7 +65,10 @@ uso do visualizador (não os dados). Para desligar: `python -m rerun analytics d
 
 * **Ordem de atualização.** O texto de Axtell (1999) não especifica quando o estado das firmas é
   atualizado. A leitura literal dá expoente −2,88 ± 0,21. A ordem de Furtado et al. (IPEA) dá
-  −2,38 ± 0,22, contra −2,28 no artigo. A extensão usa a de Furtado.
+  −2,38 ± 0,22, contra −2,28 no artigo. A extensão usa a de Furtado. O ± é o desvio-padrão entre
+  5 sementes (`resultados_replicacao.csv`); o erro padrão da média é 0,10, então −2,28 fica a 1 ep.
+  Outras estatísticas da ordem de Furtado também divergem do artigo e não estão explicadas: tamanho
+  médio 3,5 (artigo ~4), produção média por firma 3,0 (artigo 8,88) e ~290 firmas (artigo 200–250).
 * **Tempo.** 1 período = 1 mês, 4% dos agentes ativados por mês (Axtell 2013). No caso base de 1999,
   uma firma com 10+ agentes vive ~7 períodos, curto demais para ciclos de VC.
 * **Oferta de capital.** `log(VC Brasil) = 1,29 − 0,049·Selic − 0,334·FedFunds + 0,226·t`
