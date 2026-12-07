@@ -18,10 +18,11 @@ REFERENCE = {
     "E1": "L=1.0 participating=False antidilution=wa",  # padrão de mercado
     "E2": "scenario=real",
     "E3": "kappa=1.0 f=0.2",
-    "E4": "antidilution=wa founder_floor=0.15",
+    "E4": "antidilution=wa founder_floor=0.11",
     "E5a": "scenario=real gamma_half_life=36",
     "E5b": "scenario=real gamma_half_life=120",
 }
+LEGACY_REFERENCE = {"E4": "antidilution=wa founder_floor=0.15"}  # resultados-v1 (antes da B-038)
 METRICS = [("tvpi", "TVPI fundo"), ("dpi", "DPI fundo"), ("common_mult", "comuns/entrada"),
            ("overhang_share", "overhang"), ("scaleups", "scale-ups"), ("output", "produção"),
            ("utility", "bem-estar"), ("refused", "recusas"), ("down_rounds", "down rounds")]
@@ -29,13 +30,14 @@ METRICS = [("tvpi", "TVPI fundo"), ("dpi", "DPI fundo"), ("common_mult", "comuns
 
 def paired(df, exp):
     d = df[df["exp"] == exp]
-    ref = d[d["config"] == REFERENCE[exp]].set_index("seed")
+    ref_cfg = REFERENCE[exp] if (d["config"] == REFERENCE[exp]).any() else LEGACY_REFERENCE.get(exp)
+    ref = d[d["config"] == ref_cfg].set_index("seed")
     rows, cells = [], []  # cells: (linha, métrica, p) para Benjamini-Hochberg
     for cfg, g in d.groupby("config", sort=False):
         g = g.set_index("seed")
         row = {"config": cfg}
         for m, _ in METRICS:
-            if cfg == REFERENCE[exp]:
+            if cfg == ref_cfg:
                 row[m] = f"{g[m].mean():.3g} (ref.)"
                 continue
             diff = (g[m] - ref[m]).dropna()

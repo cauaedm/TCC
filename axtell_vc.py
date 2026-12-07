@@ -51,14 +51,16 @@ BASE = dict(
     kappa=1.0,                 # prêmio de valuation por excesso de dinheiro
     f=0.20,                    # fração comprada por rodada
     L=1.0, participating=False, antidilution="wa",
-    founder_floor=0.15,        # fração mínima dos comuns para o fundador aceitar a rodada
+    founder_floor=0.11,        # fração mínima dos comuns para o fundador aceitar a rodada. Âncora: fundadores
+                               # têm 11,1% dos votos no IPO (Broughman e Fried 2018, Tab. 5); não é um limiar de recusa
     follow_min=0.25,           # fundo não acompanha se V_pre < follow_min * pós-money anterior
     T=18,                      # meses de caixa por rodada
     gamma_half_life=0,         # meses de meia-vida do ganho depois da saída (0 = some na saída)
     gamma=1.0,                 # "smart money": firma investida produz com b*(1+gamma). Calibrado:
                                # coortes com juros estáveis dão TVPI ~1.8x (gamma 0 -> 0.36x; 0.5 -> 0.83x)
     s_min=5,                   # tamanho mínimo para a primeira rodada
-    V_ipo=800.0, ipo_selic=0.07, q_ma=0.01,
+    V_ipo=800.0, ipo_selic=0.07,
+    q_ma=0.0043,               # M&A por mês: ~5%/ano, metade dos ~10%/ano de IPO+aquisição (Cochrane 2005, §7.1, Tab. 1)
     scenario="real",
 )
 

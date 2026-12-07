@@ -27,7 +27,7 @@ EXPERIMENTS = {
                                       "ff_const", "both_const")]
           + [dict(scenario="real", ipo_selic=1.0)],  # janela de IPO sempre aberta
     "E3": [dict(kappa=k, f=f) for k in (0.0, 1.0, 3.0) for f in (0.10, 0.20, 0.35)],
-    "E4": [dict(antidilution=ad, founder_floor=fl) for ad in ("wa", "ratchet") for fl in (0.0, 0.15, 0.30)]
+    "E4": [dict(antidilution=ad, founder_floor=fl) for ad in ("wa", "ratchet") for fl in (0.0, 0.11, 0.30)]
           + [dict(antidilution=ad, rho=rho) for ad in ("wa", "ratchet") for rho in (0.0, 0.03)],
     # robustez do E2/IPO: o ganho de produtividade do VC decai depois da saída em vez de sumir
     "E5a": [dict(scenario="real", gamma_half_life=36), dict(scenario="real", ipo_selic=1.0, gamma_half_life=36)],
