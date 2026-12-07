@@ -347,10 +347,12 @@ def summarize(ts, ledger, from_t=0, to_t=10**9):
 
 
 def check():
-    # 1) Sem fundos (B0 = 0) e com rho = 0, o modelo volta ao Axtell "furtado": tamanho médio ~3.5.
+    # 1) Sem fundos (B0 = 0) e com rho = 0 não há livro do fundo. NÃO reproduz o Axtell "furtado" de
+    # axtell_firms.py (tamanho médio 3,5): aqui dá 2,81, porque as utilidades são recalculadas a cada
+    # 40 ativações (4% ao mês) em vez de 1.000. Com act=1.0 dá 3,53 (B-018). A faixa só pega regressões.
     ts, ledger = simulate_vc(seed=1, B0=0.0, rho=0.0, burn_in=1500)
     mean_size = 1000 / ts["firms"].mean()
-    assert not ledger and 2.4 < mean_size < 4.5, mean_size
+    assert not ledger and 2.6 < mean_size < 3.0, mean_size
     # 2) Cascata de pagamentos: 1x não participativa, V abaixo da preferência -> comuns zerados.
     inv, com = waterfall(np.array([50.0, 300.0]), 100.0, 0.2, False)
     assert np.allclose(inv, [50, 100]) and np.allclose(com, [0, 200])
