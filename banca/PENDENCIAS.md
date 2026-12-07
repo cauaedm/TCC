@@ -1,0 +1,25 @@
+# Pendências da banca
+
+Tabela única de críticas. Status: aberta / corrigida AAAA-MM-DD / decisão do autor / descartada.
+Detalhes de cada crítica no relatório da rodada em que foi criada (`banca/AAAA-MM-DD.md`).
+
+| ID | Severidade | Status | Arquivo | Resumo |
+|---|---|---|---|---|
+| B-001 | crítica | aberta, confirmada com 8 sementes (REQUER RERODAR E2) | `axtell_vc.py:25,267`, `RESULTADOS.md` §2 | Cenários de Selic confundidos com a janela de IPO (Selic ≤ 7%): aberta 34 meses no real, 16 no `selic_smooth`, 0 no `selic_const`, 45 no `selic_low`. O "efeito da volatilidade" pode ser o mesmo artefato (ganho γ some na saída) descartado em E5 |
+| B-002 | importante | decisão do autor | `axtell_vc.py:91-92` | `selic_low` gera Selic nominal de −2% em 2020–21 e múltiplo m = 50 |
+| B-003 | importante | corrigida 2026-12-07 | `experimentos_vc.py:60`, `analise_vc.py`, `figuras_deck.py` | CSV é aberto em modo append; rodar de novo duplica linhas e quebra o pareamento por semente |
+| B-004 | importante | aberta | `axtell_vc.py:12-15`, `README.md` | Regressão da oferta de capital (n = 9, R² = 0,79) e a frase "o Fed explica 4x mais" não têm script nem dados de 2017–2018 no repositório |
+| B-005 | menor | corrigida 2026-12-07 | `axtell_vc.py:16`, `README.md` | A tendência (+0,226/ano) da regressão não entra em B(t), sem documentação |
+| B-006 | importante | corrigida 2026-12-07 | `README.md` | Gap da replicação só citado pelo expoente; tamanho médio, produção média e nº de firmas também divergem; "±" era desvio-padrão, não erro padrão |
+| B-007 | importante | corrigida 2026-12-07 | `axtell_firms.py`, `resultados_replicacao.csv` | Nenhum comando gerava `resultados_replicacao.csv` |
+| B-008 | menor | corrigida 2026-12-07 | `RESULTADOS.md:4` | "540 simulações + 48": o CSV tem 456 + 48 = 504 |
+| B-009 | importante | aberta (nota adicionada) | `RESULTADOS.md` §1 | Linhas "2x participativa" e "1x participativa" usam antidiluição `none` contra referência `wa`: mudam duas cláusulas de uma vez |
+| B-010 | importante | aberta (nota adicionada) | `RESULTADOS.md` §2 | IPO: "DPI +0,16 a +0,24" omite E5b (+0,03, t = 1,0); "~0" na economia real omite scale-ups −0,19 (t = −2,5) em E5a |
+| B-011 | crítica | corrigida 2026-12-07 (análise); conclusões abertas | `analise_vc.py`, `RESULTADOS.md` | ~300 testes sem correção para múltiplas comparações. Com Benjamini-Hochberg, 23 de 116 células com * caem, entre elas comuns −27% (2x part. + ratchet), `selic_smooth` e o TVPI do "playbook 2021" |
+| B-012 | menor | corrigida 2026-12-07 | `axtell_vc.py:182` | Condição `f in members` sempre verdadeira |
+| B-013 | importante | decisão do autor | `axtell_vc.py:246` | Firma que fez IPO/M&A continua na economia e pode receber nova rodada "seed" como negócio novo (conta duas vezes em `deals` e nas coortes) |
+| B-014 | menor | aberta | `figuras_deck.py:29-40` | Duplica `REFERENCE` e `paired()` de `analise_vc.py`; os dois podem divergir |
+| B-015 | menor | corrigida 2026-12-07 | `RESULTADOS.md` §3 | Texto em segunda pessoa ("que você descreveu") |
+| B-016 | menor | corrigida 2026-12-07 | `requirements.txt` | Faltavam `tabulate` (pandas `to_markdown`) e `scipy` |
+| B-017 | importante | decisão do autor (REQUER RERODAR tudo) | `axtell_vc.py:173,268` | Um único gerador aleatório para ativação e M&A: depois de 2019 os cenários consomem números diferentes e o pareamento por semente só preserva o burn-in. Geradores separados reduziriam a variância das diferenças |
+| B-018 | menor | aberta | `axtell_vc.py:348-351` | O teste "sem VC volta ao Axtell furtado: tamanho médio ~3,5" dá 2,81 e passa só porque a faixa é 2,4–4,5; a extensão não reduz ao modelo replicado (U_last começa em 0, 4% de ativação) |

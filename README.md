@@ -9,7 +9,7 @@ venture capital, cláusulas de term sheet e a trajetória real da Selic e do jur
 
 | Arquivo | O que faz |
 |---|---|
-| `axtell_firms.py` | Replicação de Axtell (1999). `--schedule literal` (texto do artigo) ou `furtado` (ordem de atualização da replicação do IPEA). `--check` confere números analíticos do artigo |
+| `axtell_firms.py` | Replicação de Axtell (1999). `--schedule literal` (texto do artigo) ou `furtado` (ordem de atualização da replicação do IPEA). `--check` confere números analíticos do artigo; `--replicate` gera `resultados_replicacao.csv` (~30 min) |
 | `axtell_vc.py` | Extensão: fundos, rodadas, preferência de liquidação, antidiluição, piso do fundador, IPO/M&A, Selic e Fed Funds reais. `python axtell_vc.py` roda os testes |
 | `experimentos_vc.py` | Experimentos E1 (cláusulas), E2 (juros contrafactuais), E3 (estratégia do fundo), E4 e E5 (robustez), em paralelo, com várias sementes → `resultados_vc.csv` |
 | `analise_vc.py` | Diferenças pareadas por semente contra a referência de cada experimento → `analise_vc.md` |
