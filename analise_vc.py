@@ -70,6 +70,8 @@ def main():
     args = ap.parse_args()
     # experimentos_vc.py acrescenta ao CSV: uma rodada repetida substitui a anterior (mesma semente)
     df = pd.read_csv(args.csv).drop_duplicates(["exp", "config", "seed"], keep="last")
+    if "commit" in df and df["commit"].nunique() > 1:  # CSV antigo (sem a coluna) não tem como saber
+        print(f"AVISO: linhas de versões diferentes do código: {sorted(df['commit'].unique())}")
     out = []
     for exp in REFERENCE:
         if (df["exp"] == exp).any():

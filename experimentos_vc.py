@@ -8,11 +8,12 @@
 
 Métricas na janela jan/2019 a nov/2026, coortes investidas nessa janela (com NAV no fim).
 Uso: python experimentos_vc.py [E1 E2 E3 E4 E5a E5b] [--seeds 12]  (sem argumentos: todos)
-Saída: resultados_vc.csv (uma linha por rodada) e tabelas no terminal (média ± erro padrão).
+Saída: resultados_vc.csv (uma linha por rodada, com o commit que a gerou) e tabelas no terminal (média ± erro padrão).
 """
 import argparse
 import csv
 import os
+import subprocess
 from multiprocessing import Pool
 
 import numpy as np
@@ -42,6 +43,14 @@ def run(job):
     return exp, cfg, seed, summarize(ts, ledger, from_t=0)
 
 
+def code_version():
+    """Commit que gerou o resultado; "-sujo" se havia mudança não commitada no código."""
+    git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True,
+                                    cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
+    rev = git("rev-parse", "--short", "HEAD") or "sem-git"
+    return rev + ("-sujo" if git("status", "--porcelain", "--", "*.py") else "")
+
+
 def label(cfg):
     return " ".join(f"{k}={v}" for k, v in cfg.items())
 
@@ -52,17 +61,22 @@ def main():
     ap.add_argument("--seeds", type=int, default=12)
     ap.add_argument("--out", default="resultados_vc.csv")
     args = ap.parse_args()
+    header = ["exp", "config", "seed"] + METRICS + ["commit"]
+    new = not os.path.exists(args.out)
+    if not new:
+        with open(args.out, encoding="utf-8") as fh:
+            if next(csv.reader(fh)) != header:
+                raise SystemExit(f"{args.out} tem outro cabeçalho (gerado por outra versão): use --out <novo>.csv")
     jobs = [(e, c, s) for e in args.exps for c in EXPERIMENTS[e] for s in range(1, args.seeds + 1)]
     with Pool(os.cpu_count()) as pool:
         res = pool.map(run, jobs, chunksize=1)
-
-    new = not os.path.exists(args.out)
+    rev = code_version()
     with open(args.out, "a", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         if new:
-            w.writerow(["exp", "config", "seed"] + METRICS)
+            w.writerow(header)
         for e, c, s, m in res:
-            w.writerow([e, label(c), s] + [m[k] for k in METRICS])
+            w.writerow([e, label(c), s] + [m[k] for k in METRICS] + [rev])
 
     for e in args.exps:
         print(f"\n=== {e}  (média ± erro padrão, {args.seeds} sementes)")
