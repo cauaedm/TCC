@@ -18,10 +18,10 @@ Mapa visual (tudo que é invisível no modelo vira forma, cor ou movimento):
   IPO / M&A / morte   feixe ciano para cima / feixe magenta / cratera vermelha
 
 Uso:
-  python viz3d.py                                  # cenário real, abre o visualizador ao vivo
-  python viz3d.py --compare real selic_const       # cenários lado a lado, mesma semente
-  python viz3d.py --set antidilution=ratchet L=2   # qualquer parâmetro de axtell_vc.BASE
-  python viz3d.py --save cidade.rrd                # grava em arquivo (abrir com: rerun cidade.rrd)
+  python -m analise.viz3d                                  # cenário real, abre o visualizador ao vivo
+  python -m analise.viz3d --compare real selic_const       # cenários lado a lado, mesma semente
+  python -m analise.viz3d --set antidilution=ratchet L=2   # qualquer parâmetro de axtell_vc.BASE
+  python -m analise.viz3d --save cidade.rrd                # grava em arquivo (abrir com: rerun cidade.rrd)
 """
 import argparse
 import ast
@@ -34,7 +34,7 @@ import numpy as np
 import rerun as rr
 import rerun.blueprint as rrb
 
-from axtell_vc import BASE, simulate_vc, waterfall
+from modelo.axtell_vc import BASE, simulate_vc, waterfall
 
 GOLDEN = np.pi * (3 - np.sqrt(5))
 SPACING = 1.7

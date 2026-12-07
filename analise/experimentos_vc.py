@@ -7,8 +7,8 @@
   E5 robustez:   janela de IPO com o ganho do VC decaindo após a saída (meia-vida 36 e 120 meses)
 
 Métricas na janela jan/2019 a nov/2026, coortes investidas nessa janela (com NAV no fim).
-Uso: python experimentos_vc.py [E1 E2 E3 E4 E5a E5b] [--seeds 12]  (sem argumentos: todos)
-Saída: resultados_vc.csv (uma linha por rodada, com o commit que a gerou) e tabelas no terminal (média ± erro padrão).
+Uso: python -m analise.experimentos_vc [E1 E2 E3 E4 E5a E5b] [--seeds 12]  (sem argumentos: todos)
+Saída: resultados/resultados_vc.csv (uma linha por rodada, com o commit que a gerou) e tabelas no terminal (média ± erro padrão).
 """
 import argparse
 import csv
@@ -18,7 +18,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from axtell_vc import simulate_vc, summarize
+from modelo.axtell_vc import simulate_vc, summarize
 
 EXPERIMENTS = {
     "E1": [dict(L=L, participating=pa, antidilution=ad)
@@ -59,7 +59,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("exps", nargs="*", default=list(EXPERIMENTS))
     ap.add_argument("--seeds", type=int, default=12)
-    ap.add_argument("--out", default="resultados_vc.csv")
+    ap.add_argument("--out", default="resultados/resultados_vc.csv")
     args = ap.parse_args()
     header = ["exp", "config", "seed"] + METRICS + ["commit"]
     new = not os.path.exists(args.out)

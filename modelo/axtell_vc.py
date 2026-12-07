@@ -25,8 +25,8 @@ O que se acrescenta:
 * Saídas. IPO só com a janela aberta (Selic <= 7%) e V >= V_ipo; M&A com probabilidade q por
   período. A firma que esvazia é liquidada: o fundo recupera min(caixa, preferência).
 
-Uso: python axtell_vc.py --check
-     (os experimentos ficam em experimentos_vc.py)
+Uso (da raiz do repositório): python -m modelo.axtell_vc
+     (os experimentos ficam em analise/experimentos_vc.py)
 """
 import csv
 import json
@@ -36,9 +36,10 @@ from collections import defaultdict
 
 import numpy as np
 
-from axtell_firms import EFFORT
+from modelo.axtell_firms import EFFORT
 
-DADOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Dados")
+# dados fora do repositório, em ../Dados (irmã de Codigo); TCC_DADOS troca o caminho
+DADOS = os.environ.get("TCC_DADOS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Dados")
 
 BASE = dict(
     A=1000, a=1.0, b=1.0, beta=2.0, friends=2,

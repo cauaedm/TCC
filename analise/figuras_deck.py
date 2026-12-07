@@ -2,7 +2,7 @@
 
 Diferenças pareadas por semente contra a referência de cada experimento, com IC de 95%
 (t de Student com os graus de liberdade de cada comparação). Rode figuras_vc.py antes (gera o ciclo anual).
-Uso: python figuras_deck.py  ->  figuras/deck/*.png
+Uso: python -m analise.figuras_deck  ->  figuras/deck/*.png
 """
 import os
 
@@ -14,9 +14,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from analise_vc import REFERENCE as REF
-from axtell_vc import load_rates
-from figuras_vc import DEALROOM
+from analise.analise_vc import REFERENCE as REF
+from analise.figuras_vc import DEALROOM
+from modelo.axtell_vc import load_rates
 
 NAVY, BLUE, LBLUE, GRAY, LGRAY, ORANGE = "#0B1F3A", "#1F5BD8", "#9DB8F0", "#8A94A6", "#D9DDE3", "#D9622B"
 OUT = os.path.join("figuras", "deck")
@@ -29,7 +29,7 @@ plt.rcParams.update({
     "legend.frameon": False, "savefig.dpi": 200, "savefig.bbox": "tight", "savefig.facecolor": "white",
 })
 
-DF = pd.read_csv("resultados_vc.csv").drop_duplicates(["exp", "config", "seed"], keep="last")
+DF = pd.read_csv(os.path.join("resultados", "resultados_vc.csv")).drop_duplicates(["exp", "config", "seed"], keep="last")
 
 
 def paired(exp, cfg, metric, pct=False):

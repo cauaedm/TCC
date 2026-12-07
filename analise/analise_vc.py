@@ -6,7 +6,7 @@ da diferença, erro padrão e t = média / ep. * = p bicaudal < 5% com os graus 
 célula. Com muitas comparações, olhe o padrão e não um t isolado:
 † marca o que sobrevive a Benjamini-Hochberg (FDR 5%) entre todas as células do experimento.
 
-Uso: python analise_vc.py [resultados_vc.csv] [--md analise_vc.md]
+Uso: python -m analise.analise_vc [resultados/resultados_vc.csv] [--md resultados/analise_vc.md]
 """
 import argparse
 
@@ -67,7 +67,7 @@ def bh_reject(pvals, q=0.05):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("csv", nargs="?", default="resultados_vc.csv")
+    ap.add_argument("csv", nargs="?", default="resultados/resultados_vc.csv")
     ap.add_argument("--md", help="grava as tabelas em Markdown")
     args = ap.parse_args()
     # experimentos_vc.py acrescenta ao CSV: uma rodada repetida substitui a anterior (mesma semente)

@@ -7,55 +7,85 @@ venture capital, cláusulas de term sheet e a trajetória real da Selic e do jur
 
 ## Estrutura
 
+```
+modelo/       o modelo (só simulação, sem E/S além dos juros)
+  axtell_firms.py        replicação de Axtell (1999)
+  axtell_vc.py           extensão: fundos, rodadas, cláusulas, IPO/M&A, Selic e Fed Funds reais
+analise/      tudo que roda o modelo e produz números ou figuras
+  experimentos_vc.py     E1 a E5, várias sementes, em paralelo -> resultados/resultados_vc.csv
+  analise_vc.py          diferenças pareadas por semente -> resultados/analise_vc.md
+  calibracao_gamma.py    calibra γ pelo crescimento de Puri e Zarutskie (2012)
+  figuras_vc.py          ciclo de VC do modelo x Dealroom -> figuras/
+  figuras_deck.py        gráficos da apresentação -> figuras/deck/ (depois de figuras_vc)
+  viz_experimentos.py    figuras 3D interativas (Plotly) -> figuras/experimentos_3d.html
+  viz3d.py               visualizador 3D ao vivo (Rerun), a "cidade das firmas"
+testes/       test_determinismo.py: visualizar não altera a simulação; cenários do E2 partem da mesma economia
+resultados/   saídas da versão atual (CSV com o commit em cada linha); versões antigas em resultados/vN/
+figuras/      figuras geradas
+banca/        relatórios diários da banca e PENDENCIAS.md
+RESULTADOS.md conclusões    REFERENCIAS.md  fonte de cada decisão do modelo
+```
+
 | Arquivo | O que faz |
 |---|---|
-| `axtell_firms.py` | Replicação de Axtell (1999). `--schedule literal` (texto do artigo) ou `furtado` (ordem de atualização da replicação do IPEA). `--check` confere números analíticos do artigo; `--replicate` gera `resultados_replicacao.csv` (~30 min) |
-| `axtell_vc.py` | Extensão: fundos, rodadas, preferência de liquidação, antidiluição, piso do fundador, IPO/M&A, Selic e Fed Funds reais. `python axtell_vc.py` roda os testes |
-| `experimentos_vc.py` | Experimentos E1 (cláusulas), E2 (juros contrafactuais), E3 (estratégia do fundo), E4 e E5 (robustez), em paralelo, com várias sementes → `resultados_vc.csv` |
-| `analise_vc.py` | Diferenças pareadas por semente contra a referência de cada experimento → `analise_vc.md` |
-| `RESULTADOS.md` | **Conclusões**: qual cláusula, qual indicador, qual estratégia de fundo, limites |
-| `viz3d.py` | Visualizador 3D ao vivo (Rerun): a "cidade das firmas", com agentes em órbita, aportes, liquidez e Selic como fatores visuais |
-| `viz_experimentos.py` | Figuras 3D interativas dos experimentos (Plotly) → `figuras/experimentos_3d.html` |
-| `figuras_vc.py` | Validação: ciclo de VC do modelo x Dealroom (também grava `figuras/vc_ciclo_anual.csv`) |
-| `calibracao_gamma.py` | Calibra γ (smart money) pelo crescimento de firmas com VC x pareadas sem VC de Puri e Zarutskie (2012) |
-| `figuras_deck.py` | Gráficos da apresentação, com IC de 95% pareado → `figuras/deck/*.png` (rodar depois de `figuras_vc.py`) |
-| `test_determinismo.py` | Garante que visualizar não altera a simulação |
-| `resultados_replicacao.csv` | Replicação: 5 sementes x 2 ordens de atualização |
+| `modelo/axtell_firms.py` | Replicação de Axtell (1999). `--schedule literal` (texto do artigo) ou `furtado` (ordem de atualização da replicação do IPEA). `--check` confere números analíticos do artigo; `--replicate` gera `resultados/resultados_replicacao.csv` (~30 min) |
+| `modelo/axtell_vc.py` | Extensão: fundos, rodadas, preferência de liquidação, antidiluição, piso do fundador, IPO/M&A, Selic e Fed Funds reais. Rodar o módulo executa os testes |
+| `analise/experimentos_vc.py` | Experimentos E1 (cláusulas), E2 (juros contrafactuais), E3 (estratégia do fundo), E4 e E5 (robustez) |
+| `analise/analise_vc.py` | Diferenças pareadas por semente contra a referência de cada experimento, com Benjamini-Hochberg |
 
-Os dados ficam em `../Dados`: Selic meta (BCB, série 432), Fed Funds (FRED) e os dados suplementares de Tang e Javeed (2023).
+Os dados ficam fora do repositório, em `../Dados` (Selic meta do BCB, série 432; Fed Funds do FRED;
+dados suplementares de Tang e Javeed, 2023). Outro lugar: variável de ambiente `TCC_DADOS`.
 
 ## Como rodar
+
+Tudo a partir da raiz do repositório, como módulo (`python -m pasta.arquivo`).
 
 ```powershell
 pip install -r requirements.txt
 ```
 
 ```powershell
-python axtell_vc.py
+python -m modelo.axtell_vc
 ```
 
 ```powershell
-python experimentos_vc.py E1 E2 E3 E4 E5a E5b --seeds 12
+python -m modelo.axtell_firms --check
 ```
 
 ```powershell
-python analise_vc.py --md analise_vc.md
+python -m testes.test_determinismo
 ```
 
 ```powershell
-python figuras_vc.py
+python -m analise.experimentos_vc E1 E2 E3 E4 E5a E5b --seeds 12
 ```
 
 ```powershell
-python viz_experimentos.py
+python -m analise.analise_vc --md resultados/analise_vc.md
 ```
 
 ```powershell
-python viz3d.py --compare real selic_const
+python -m analise.calibracao_gamma --seeds 12
 ```
 
 ```powershell
-python viz3d.py --set antidilution=ratchet L=2 --save ratchet.rrd
+python -m analise.figuras_vc
+```
+
+```powershell
+python -m analise.figuras_deck
+```
+
+```powershell
+python -m analise.viz_experimentos
+```
+
+```powershell
+python -m analise.viz3d --compare real selic_const
+```
+
+```powershell
+python -m analise.viz3d --set antidilution=ratchet L=2 --save ratchet.rrd
 ```
 
 O visualizador reexecuta a simulação com a mesma semente e configuração dos experimentos, ao vivo.
@@ -64,12 +94,12 @@ uso do visualizador (não os dados). Para desligar: `python -m rerun analytics d
 
 ## Versões
 
-* Cada linha de `resultados_vc.csv` gerada a partir de agora traz a coluna `commit` (o código que a
-  produziu; `-sujo` se havia `.py` não commitado). `experimentos_vc.py` se recusa a acrescentar linhas
-  a um CSV de outra versão do cabeçalho, e `analise_vc.py` avisa se o CSV mistura commits.
-* Tags marcam os estados citados no texto. `resultados-v1` é o código que gerou o `resultados_vc.csv`
-  atual (antes das correções da banca; ver `banca/PENDENCIAS.md`). Ao rerodar, grave em um CSV novo
-  e crie a tag seguinte: `git tag resultados-v2`.
+* `resultados/` guarda a versão atual. Cada linha de `resultados/resultados_vc.csv` traz a coluna
+  `commit` (o código que a produziu; `-sujo` se havia `.py` não commitado). `experimentos_vc` se recusa
+  a acrescentar linhas a um CSV de outro cabeçalho, e `analise_vc` avisa se o CSV mistura commits.
+* Versões antigas ficam em `resultados/vN/`, e a tag git `resultados-vN` marca o código que as gerou.
+  `resultados/v1/` (tag `resultados-v1`) é a versão antes das correções da banca. Ao rerodar: mover os
+  arquivos atuais para `resultados/vN/`, rodar e criar a tag `resultados-vN+1`.
 * `requirements.txt` fixa as versões exatas usadas (Python 3.13).
 
 ## Decisões de modelagem e calibração

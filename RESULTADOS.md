@@ -1,9 +1,9 @@
 # O que mata o empreendedor, o que o governo deve olhar e o que é melhor para os fundos
 
 Resultados do modelo de Axtell (1999) estendido com capital de risco, cláusulas de term sheet e
-juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 456 simulações + 48 de robustez (504 linhas em `resultados_vc.csv`), 12 sementes
+juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 456 simulações + 48 de robustez (504 linhas em `resultados/v1/resultados_vc.csv`), 12 sementes
 por configuração, diferenças pareadas por semente. Números entre parênteses são t (com 12 sementes, |t| > 2,2 ~ 5%; o * de `analise_vc.md` usa o p de cada célula).
-Tabelas completas: `analise_vc.md`. Dados brutos: `resultados_vc.csv`.
+Tabelas completas: `resultados/v1/analise_vc.md`. Dados brutos: `resultados/v1/resultados_vc.csv`.
 
 > **Aviso da banca (2026-12-07).** Conclusões ainda não revistas; ver `banca/PENDENCIAS.md`.
 > (1) Com correção de Benjamini-Hochberg (FDR 5%, marca † em `analise_vc.md`), deixam de ser
@@ -157,21 +157,21 @@ O modelo gera previsões que dá para checar fora dele:
 ## Reproduzir
 
 ```powershell
-python experimentos_vc.py E1 E2 E3 E4 E5a E5b --seeds 12
+python -m analise.experimentos_vc E1 E2 E3 E4 E5a E5b --seeds 12
 ```
 
 ```powershell
-python analise_vc.py --md analise_vc.md
+python -m analise.analise_vc --md resultados/analise_vc.md
 ```
 
 ```powershell
-python figuras_vc.py
+python -m analise.figuras_vc
 ```
 
 ```powershell
-python viz_experimentos.py
+python -m analise.viz_experimentos
 ```
 
 ```powershell
-python viz3d.py --compare real selic_smooth
+python -m analise.viz3d --compare real selic_smooth
 ```

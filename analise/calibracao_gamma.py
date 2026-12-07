@@ -7,7 +7,7 @@ Crescimento relativo = (75,9/21,1) / (27,8/22,2) = 2,87.
 No modelo: a cada primeira rodada (seed) de uma firma g no mês t0, sorteia uma firma pareada do mesmo
 tamanho que nunca recebeu VC (gerador próprio: não mexe no gerador da simulação). Em t0 + 60 meses,
 compara o tamanho médio das que sobreviveram nos dois grupos, como a Tabela IV (que segue as firmas
-até a primeira saída). Uso: python calibracao_gamma.py [--seeds 4] [--gammas 0 0.5 1 2 3]
+até a primeira saída). Uso: python -m analise.calibracao_gamma [--seeds 4] [--gammas 0 0.5 1 2 3]
 """
 import argparse
 import os
@@ -15,7 +15,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from axtell_vc import simulate_vc
+from modelo.axtell_vc import simulate_vc
 
 TARGET = (75.9 / 21.1) / (27.8 / 22.2)
 H = 60  # meses: os 5 anos da Tabela IV

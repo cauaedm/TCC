@@ -3,7 +3,7 @@
 Compara o VC investido por ano no modelo com a Dealroom (US$ bi, notas do TCC), as duas
 séries normalizadas por 2019. A oferta de capital do modelo usa coeficientes estimados com esses
 mesmos dados, então só a forma da resposta é teste: a magnitude não é independente.
-Uso: python figuras_vc.py [--seeds 12]
+Uso: python -m analise.figuras_vc [--seeds 12]
 """
 import argparse
 import os
@@ -11,7 +11,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from axtell_vc import simulate_vc
+from modelo.axtell_vc import simulate_vc
 
 DEALROOM = {2019: 2.6, 2020: 3.4, 2021: 10.0, 2022: 4.4, 2023: 1.7, 2024: 1.7, 2025: 2.0}
 

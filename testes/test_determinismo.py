@@ -1,13 +1,13 @@
 """Garante que observar a simulação (viz3d) não muda a simulação.
 
 Roda a mesma semente sem observer e com o CityObserver completo (sem visualizador: rerun desligado)
-e exige séries e livro do fundo idênticos. Uso: python test_determinismo.py
+e exige séries e livro do fundo idênticos. Uso: python -m testes.test_determinismo
 """
 import numpy as np
 import rerun as rr
 
-from axtell_vc import simulate_vc
-from viz3d import CityObserver
+from analise.viz3d import CityObserver
+from modelo.axtell_vc import simulate_vc
 
 
 def test_observer_nao_altera_trajetoria():

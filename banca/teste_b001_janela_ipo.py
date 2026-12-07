@@ -4,7 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from multiprocessing import Pool
 import numpy as np
-from axtell_vc import simulate_vc, summarize
+from modelo.axtell_vc import simulate_vc, summarize
 CFG = {"real": dict(scenario="real"), "const": dict(scenario="selic_const"),
        "smooth": dict(scenario="selic_smooth"), "low": dict(scenario="selic_low"),
        "real_noipo": dict(scenario="real", ipo_selic=-1.0), "const_noipo": dict(scenario="selic_const", ipo_selic=-1.0),

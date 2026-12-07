@@ -13,10 +13,11 @@ Ao ser ativado, o agente escolhe o esforço ótimo e a maior utilidade entre:
 ficar na firma atual, abrir uma firma sozinho ou entrar na firma de um amigo.
 
 Uso:
-  python axtell_firms.py --check          # confere com números do artigo
-  python axtell_firms.py --periods 2000   # simula e gera o gráfico log-log
-  python axtell_firms.py --schedule furtado  # ordem de atualização de Furtado et al.
-  python axtell_firms.py --replicate      # 5 sementes x 2 ordens -> resultados_replicacao.csv
+  (da raiz do repositório)
+  python -m modelo.axtell_firms --check          # confere com números do artigo
+  python -m modelo.axtell_firms --periods 2000   # simula e gera o gráfico log-log
+  python -m modelo.axtell_firms --schedule furtado  # ordem de atualização de Furtado et al.
+  python -m modelo.axtell_firms --replicate      # 5 sementes x 2 ordens -> resultados/resultados_replicacao.csv
 """
 import argparse
 
@@ -131,7 +132,7 @@ def check():
     print(f"ok: U_sozinho=0.799, Nash e*={e1:.4f} U={U:.4f}, tamanho médio literal={mean:.2f} furtado={mean_f:.2f}")
 
 
-def replicate(out="resultados_replicacao.csv", seeds=range(1, 6), periods=1000, burn_in=200):
+def replicate(out="resultados/resultados_replicacao.csv", seeds=range(1, 6), periods=1000, burn_in=200):
     import csv
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -150,7 +151,7 @@ def replicate(out="resultados_replicacao.csv", seeds=range(1, 6), periods=1000, 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--replicate", action="store_true", help="gera resultados_replicacao.csv")
+    ap.add_argument("--replicate", action="store_true", help="gera resultados/resultados_replicacao.csv")
     ap.add_argument("--agents", type=int, default=1000)
     ap.add_argument("--periods", type=int, default=1000)
     ap.add_argument("--burn-in", type=int, default=200)
@@ -159,7 +160,7 @@ def main():
     ap.add_argument("--friends", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--schedule", choices=["literal", "furtado"], default="literal")
-    ap.add_argument("--plot", default="axtell_tamanho_firmas.png")
+    ap.add_argument("--plot", default="figuras/axtell_tamanho_firmas.png")
     args = ap.parse_args()
     if args.check:
         return check()

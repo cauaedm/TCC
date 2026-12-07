@@ -8,7 +8,7 @@
   3. Paisagem do fundo (E3): superfícies de TVPI e mortalidade sobre prêmio (kappa) x cheque (f).
   4. Contrafactuais de juros (E2): diferença de cada cenário para o real, com erro padrão.
 
-Uso: python viz_experimentos.py [resultados_vc.csv] [--out figuras/experimentos_3d.html]
+Uso: python -m analise.viz_experimentos [resultados/resultados_vc.csv] [--out figuras/experimentos_3d.html]
 """
 import argparse
 import ast
@@ -135,7 +135,7 @@ def fig_counterfactuals(df):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("csv", nargs="?", default="resultados_vc.csv")
+    ap.add_argument("csv", nargs="?", default="resultados/resultados_vc.csv")
     ap.add_argument("--out", default=os.path.join("figuras", "experimentos_3d.html"))
     args = ap.parse_args()
     df = pd.read_csv(args.csv)
