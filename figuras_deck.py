@@ -1,7 +1,7 @@
 """Gráficos da apresentação, gerados a partir de resultados_vc.csv e figuras/vc_ciclo_anual.csv.
 
 Diferenças pareadas por semente contra a referência de cada experimento, com IC de 95%
-(t de 11 graus de liberdade ~ 2,2 erros padrão). Rode figuras_vc.py antes (gera o ciclo anual).
+(t de Student com os graus de liberdade de cada comparação). Rode figuras_vc.py antes (gera o ciclo anual).
 Uso: python figuras_deck.py  ->  figuras/deck/*.png
 """
 import os
@@ -12,13 +12,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy import stats
 
+from analise_vc import REFERENCE as REF
 from axtell_vc import load_rates
 from figuras_vc import DEALROOM
 
 NAVY, BLUE, LBLUE, GRAY, LGRAY, ORANGE = "#0B1F3A", "#1F5BD8", "#9DB8F0", "#8A94A6", "#D9DDE3", "#D9622B"
 OUT = os.path.join("figuras", "deck")
-T95 = 2.2  # t crítico, 11 g.l.
+T95 = 2.2  # t crítico, 11 g.l. (12 sementes), nos gráficos que não usam paired()
 SLOT = (11.6, 5.6)  # polegadas = espaço do gráfico no slide (1160 x 560 px) a 100 px/pol.
 plt.rcParams.update({
     "font.family": "Arial", "font.size": 16, "axes.edgecolor": GRAY, "axes.labelcolor": NAVY,
@@ -28,7 +30,6 @@ plt.rcParams.update({
 })
 
 DF = pd.read_csv("resultados_vc.csv").drop_duplicates(["exp", "config", "seed"], keep="last")
-REF = {"E1": "L=1.0 participating=False antidilution=wa", "E2": "scenario=real", "E3": "kappa=1.0 f=0.2"}
 
 
 def paired(exp, cfg, metric, pct=False):
@@ -37,7 +38,7 @@ def paired(exp, cfg, metric, pct=False):
     ref = d[d.config == REF[exp]].set_index("seed")[metric]
     x = d[d.config == cfg].set_index("seed")[metric]
     diff = (x - ref).dropna()
-    mu, hw = diff.mean(), T95 * diff.std(ddof=1) / np.sqrt(len(diff))
+    mu, hw = diff.mean(), stats.t.ppf(0.975, len(diff) - 1) * diff.std(ddof=1) / np.sqrt(len(diff))
     if pct:
         mu, hw = 100 * mu / ref.mean(), 100 * hw / ref.mean()
     return mu, hw
