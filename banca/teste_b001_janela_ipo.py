@@ -1,7 +1,7 @@
 """Banca B-001: efeito dos cenários de Selic com e sem a janela de IPO (8 sementes, ~8 min).
 Uso: python banca/teste_b001_janela_ipo.py"""
 import sys, os
-sys.path.insert(0, r"A:\UFRJ\TCC\Codigo")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from multiprocessing import Pool
 import numpy as np
 from axtell_vc import simulate_vc, summarize

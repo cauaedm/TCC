@@ -16,6 +16,7 @@ Uso:
   python axtell_firms.py --check          # confere com números do artigo
   python axtell_firms.py --periods 2000   # simula e gera o gráfico log-log
   python axtell_firms.py --schedule furtado  # ordem de atualização de Furtado et al.
+  python axtell_firms.py --replicate      # 5 sementes x 2 ordens -> resultados_replicacao.csv
 """
 import argparse
 
@@ -130,9 +131,26 @@ def check():
     print(f"ok: U_sozinho=0.799, Nash e*={e1:.4f} U={U:.4f}, tamanho médio literal={mean:.2f} furtado={mean_f:.2f}")
 
 
+def replicate(out="resultados_replicacao.csv", seeds=range(1, 6), periods=1000, burn_in=200):
+    import csv
+    with open(out, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["schedule", "seed", "tamanho_medio", "producao_media", "expoente_ps", "n_firmas", "maior_firma"])
+        for sch in ("furtado", "literal"):
+            for seed in seeds:
+                counts, outputs = simulate(periods=periods, burn_in=burn_in, seed=seed, schedule=sch)
+                s = np.arange(len(counts))
+                w.writerow([sch, seed, round((s * counts).sum() / counts.sum(), 2), round(outputs.mean(), 2),
+                            round(fit_power_law(counts), 2), float(round(counts.sum() / (periods - burn_in))),
+                            float(s[counts > 0].max())])
+                fh.flush()
+    print(f"tabela: {out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--replicate", action="store_true", help="gera resultados_replicacao.csv")
     ap.add_argument("--agents", type=int, default=1000)
     ap.add_argument("--periods", type=int, default=1000)
     ap.add_argument("--burn-in", type=int, default=200)
@@ -145,6 +163,8 @@ def main():
     args = ap.parse_args()
     if args.check:
         return check()
+    if args.replicate:
+        return replicate()
 
     counts, outputs = simulate(args.agents, args.periods, args.burn_in, b=args.b,
                                beta=args.beta, friends=args.friends, seed=args.seed,
