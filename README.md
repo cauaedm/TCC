@@ -17,6 +17,7 @@ venture capital, cláusulas de term sheet e a trajetória real da Selic e do jur
 | `viz3d.py` | Visualizador 3D ao vivo (Rerun): a "cidade das firmas", com agentes em órbita, aportes, liquidez e Selic como fatores visuais |
 | `viz_experimentos.py` | Figuras 3D interativas dos experimentos (Plotly) → `figuras/experimentos_3d.html` |
 | `figuras_vc.py` | Validação: ciclo de VC do modelo x Dealroom (também grava `figuras/vc_ciclo_anual.csv`) |
+| `calibracao_gamma.py` | Calibra γ (smart money) pelo crescimento de firmas com VC x pareadas sem VC de Puri e Zarutskie (2012) |
 | `figuras_deck.py` | Gráficos da apresentação, com IC de 95% pareado → `figuras/deck/*.png` (rodar depois de `figuras_vc.py`) |
 | `test_determinismo.py` | Garante que visualizar não altera a simulação |
 | `resultados_replicacao.csv` | Replicação: 5 sementes x 2 ordens de atualização |
@@ -87,8 +88,12 @@ Cada decisão e a fonte que a sustenta, ou a falta dela, estão em [`REFERENCIAS
   (Dealroom, BCB e FRED, 2017 a 2025, n = 9, R² = 0,79). Frágil, mas é o que os dados públicos permitem.
   O modelo usa só as semi-elasticidades dos juros: a tendência (+0,226/ano) fica de fora de B(t).
 * **Valor da firma.** Múltiplo de Gordon `m = 1/(Selic + 4%)`.
-* **Smart money.** Uma firma investida produz com `b·(1+γ)`, γ = 1, calibrado para TVPI ~1,8x nas
-  coortes com juros estáveis. Sem isso o VC só transfere caixa e o TVPI fica em 0,36x.
+* **Smart money.** Uma firma investida produz com `b·(1+γ)`, γ = 3. Calibrado por um alvo externo:
+  em Puri e Zarutskie (2012, Tabela IV), firmas com VC crescem 2,87 vezes mais que firmas pareadas sem
+  VC em 5 anos (`python calibracao_gamma.py --seeds 12`: γ = 1 dá 1,73 ± 0,25; γ = 2 dá 3,73 ± 0,85;
+  γ = 3 dá 3,17 ± 0,67). Antes γ = 1 era calibrado pelo TVPI (~1,8x), o resultado estudado, o que era
+  circular. Com γ = 3 o TVPI do cenário real sobe para ~3,8x (4 sementes): acima dos retornos da
+  literatura, ver B-039.
 * **Mesma economia inicial.** O burn-in usa sempre os juros de jan/2019, em todo cenário. Só a
   trajetória posterior muda, então as diferenças entre cenários não vêm de economias iniciais distintas.
   Isso vale para E2 e para `kappa` (no burn-in não há prêmio). Cláusulas (E1), tamanho do cheque `f`

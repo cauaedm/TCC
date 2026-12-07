@@ -21,6 +21,10 @@ Tabelas completas: `analise_vc.md`. Dados brutos: `resultados_vc.csv`.
 > recebia um mês extra de salários). O código atual não reproduz o CSV: REQUER RERODAR E1–E5.
 > (6) "Recusas" conta firma-mês, não firmas: na semente 1, 102 recusas vêm de 5 firmas (uma
 > recusa 49 meses seguidos). O "2,5 a 3 vezes mais recusas" da seção 1 mede duração, não frequência. (B-026)
+> (7) Parâmetros trocados para os valores das fontes (`REFERENCIAS.md`): `q_ma` 0,01 → 0,0043 (Cochrane
+> 2005), piso do fundador 0,15 → 0,11 (Broughman e Fried 2018) e `gamma` 1 → 3 (Puri e Zarutskie 2012).
+> Os números abaixo são do código da tag `resultados-v1` e não valem para o código atual.
+> REQUER RERODAR E1–E5. (B-036, B-037, B-038)
 
 ## Achado central
 

@@ -56,8 +56,9 @@ BASE = dict(
     follow_min=0.25,           # fundo não acompanha se V_pre < follow_min * pós-money anterior
     T=18,                      # meses de caixa por rodada
     gamma_half_life=0,         # meses de meia-vida do ganho depois da saída (0 = some na saída)
-    gamma=1.0,                 # "smart money": firma investida produz com b*(1+gamma). Calibrado:
-                               # coortes com juros estáveis dão TVPI ~1.8x (gamma 0 -> 0.36x; 0.5 -> 0.83x)
+    gamma=3.0,                 # "smart money": firma investida produz com b*(1+gamma). Calibrado pelo
+                               # crescimento em 5 anos com VC x pareadas sem VC = 2,87 (Puri e Zarutskie 2012,
+                               # Tab. IV); ver calibracao_gamma.py. gamma=1 (calibrado antes pelo TVPI) dá 1,73
     s_min=5,                   # tamanho mínimo para a primeira rodada
     V_ipo=800.0, ipo_selic=0.07,
     q_ma=0.0043,               # M&A por mês: ~5%/ano, metade dos ~10%/ano de IPO+aquisição (Cochrane 2005, §7.1, Tab. 1)
