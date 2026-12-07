@@ -61,7 +61,19 @@ O visualizador reexecuta a simulação com a mesma semente e configuração dos 
 Um `.rrd` gravado abre com `python -m rerun arquivo.rrd`. O Rerun envia estatísticas anônimas de
 uso do visualizador (não os dados). Para desligar: `python -m rerun analytics disable`.
 
+## Versões
+
+* Cada linha de `resultados_vc.csv` gerada a partir de agora traz a coluna `commit` (o código que a
+  produziu; `-sujo` se havia `.py` não commitado). `experimentos_vc.py` se recusa a acrescentar linhas
+  a um CSV de outra versão do cabeçalho, e `analise_vc.py` avisa se o CSV mistura commits.
+* Tags marcam os estados citados no texto. `resultados-v1` é o código que gerou o `resultados_vc.csv`
+  atual (antes das correções da banca; ver `banca/PENDENCIAS.md`). Ao rerodar, grave em um CSV novo
+  e crie a tag seguinte: `git tag resultados-v2`.
+* `requirements.txt` fixa as versões exatas usadas (Python 3.13).
+
 ## Decisões de modelagem e calibração
+
+Cada decisão e a fonte que a sustenta, ou a falta dela, estão em [`REFERENCIAS.md`](REFERENCIAS.md).
 
 * **Ordem de atualização.** O texto de Axtell (1999) não especifica quando o estado das firmas é
   atualizado. A leitura literal dá expoente −2,88 ± 0,21. A ordem de Furtado et al. (IPEA) dá

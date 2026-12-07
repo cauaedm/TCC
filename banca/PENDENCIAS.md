@@ -37,3 +37,6 @@ Detalhes de cada crítica no relatório da rodada em que foi criada (`banca/AAAA
 | B-030 | menor | aberta (decisão do autor) | `axtell_vc.py:138,269` | Burn-in de 2.000 meses com Selic de 6,5%, abaixo do limiar de IPO de 7%: a economia de partida é a de janela de IPO sempre aberta |
 | B-031 | menor | aberta | `figuras_vc.py:37,45` | Correlação de 0,86 com n = 7 e as duas séries normalizadas por 2019: o ponto (0, 0) é forçado, sem IC nem p |
 | B-032 | menor | aberta | `axtell_vc.py:322-346` | Na mesma tabela, TVPI/DPI/comuns usam só coortes de 2019+, mas recusas, down rounds e overhang incluem firmas investidas no burn-in |
+| B-033 | importante | aberta | `axtell_vc.py:43-62`, `REFERENCIAS.md` | 12 decisões sem fonte (spread 4%, `rho`, `B0`, `f`, `T`, gatilho de 3 meses, `follow_min`, `founder_floor`, `s_min`, limiar de IPO 7%, `V_ipo`, `q_ma`). Regra do autor: tudo baseado em artigo. Para cada uma: fonte, estimação com dados ou sensibilidade |
+| B-034 | importante | aberta | `axtell_firms.py:104-110` | Expoente por OLS em log p(s), como Axtell (1999); Clauset, Shalizi e Newman (2009) mostram que é enviesado. Reportar também a estimativa de máxima verossimilhança |
+| B-035 | importante | aberta | `README.md` | Modelo não descrito no protocolo ODD (Grimm et al., 2020), padrão para ABM |
