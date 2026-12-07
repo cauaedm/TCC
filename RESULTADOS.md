@@ -2,7 +2,7 @@
 
 Resultados do modelo de Axtell (1999) estendido com capital de risco, cláusulas de term sheet e
 juros reais (Selic e Fed Funds, jan/2019 a nov/2026). 456 simulações + 48 de robustez (504 linhas em `resultados_vc.csv`), 12 sementes
-por configuração, diferenças pareadas por semente. Números entre parênteses são t (|t| > 2,2 ~ 5%).
+por configuração, diferenças pareadas por semente. Números entre parênteses são t (com 12 sementes, |t| > 2,2 ~ 5%; o * de `analise_vc.md` usa o p de cada célula).
 Tabelas completas: `analise_vc.md`. Dados brutos: `resultados_vc.csv`.
 
 > **Aviso da banca (2026-12-07).** Conclusões ainda não revistas; ver `banca/PENDENCIAS.md`.

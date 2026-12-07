@@ -1,8 +1,9 @@
 """Análise pareada dos experimentos: cada configuração contra a referência do seu experimento.
 
 As configurações usam as mesmas sementes, então a diferença é tirada semente a semente (mesma
-economia sorteada). Mostra média da diferença, erro padrão e t = média / ep. |t| > 2,2 (11 graus de
-liberdade) ~ significativo a 5%; o * usa o p bicaudal com os graus de liberdade de cada célula. Com muitas comparações, olhe o padrão e não um t isolado:
+economia sorteada; em E1, E3 e E4 a semente só iguala θ e a rede, ver README e B-027). Mostra média
+da diferença, erro padrão e t = média / ep. * = p bicaudal < 5% com os graus de liberdade de cada
+célula. Com muitas comparações, olhe o padrão e não um t isolado:
 † marca o que sobrevive a Benjamini-Hochberg (FDR 5%) entre todas as células do experimento.
 
 Uso: python analise_vc.py [resultados_vc.csv] [--md analise_vc.md]
