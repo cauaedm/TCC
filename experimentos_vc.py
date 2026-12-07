@@ -7,7 +7,7 @@
   E5 robustez:   janela de IPO com o ganho do VC decaindo após a saída (meia-vida 36 e 120 meses)
 
 Métricas na janela jan/2019 a nov/2026, coortes investidas nessa janela (com NAV no fim).
-Uso: python experimentos_vc.py [E1 E2 E3 E4] [--seeds 12]
+Uso: python experimentos_vc.py [E1 E2 E3 E4 E5a E5b] [--seeds 12]  (sem argumentos: todos)
 Saída: resultados_vc.csv (uma linha por rodada) e tabelas no terminal (média ± erro padrão).
 """
 import argparse

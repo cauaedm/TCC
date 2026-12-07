@@ -78,7 +78,8 @@ def load_rates():
 
 
 def rate_path(scenario):
-    """Trajetórias contrafactuais. Todas têm a mesma média da Selic real, exceto as fixas."""
+    """Trajetórias contrafactuais. Todas mantêm a média da Selic real (as fixas ficam na média),
+    exceto selic_low, 4 p.p. abaixo. ff_const e both_const mantêm a média do Fed Funds."""
     months, s, ff = load_rates()
     if scenario == "selic_const":       # Selic fixa na média do período
         s = np.full_like(s, s.mean())
