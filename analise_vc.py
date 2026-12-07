@@ -2,7 +2,8 @@
 
 As configurações usam as mesmas sementes, então a diferença é tirada semente a semente (mesma
 economia sorteada). Mostra média da diferença, erro padrão e t = média / ep. |t| > 2,2 (11 graus de
-liberdade) ~ significativo a 5%. Com muitas comparações, olhe o padrão e não um t isolado.
+liberdade) ~ significativo a 5%. Com muitas comparações, olhe o padrão e não um t isolado:
+† marca o que sobrevive a Benjamini-Hochberg (FDR 5%) entre todas as células do experimento.
 
 Uso: python analise_vc.py [resultados_vc.csv] [--md analise_vc.md]
 """
@@ -10,6 +11,7 @@ import argparse
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 REFERENCE = {
     "E1": "L=1.0 participating=False antidilution=wa",  # padrão de mercado
@@ -27,7 +29,7 @@ METRICS = [("tvpi", "TVPI fundo"), ("dpi", "DPI fundo"), ("common_mult", "comuns
 def paired(df, exp):
     d = df[df["exp"] == exp]
     ref = d[d["config"] == REFERENCE[exp]].set_index("seed")
-    rows = []
+    rows, cells = [], []  # cells: (linha, métrica, p) para Benjamini-Hochberg
     for cfg, g in d.groupby("config", sort=False):
         g = g.set_index("seed")
         row = {"config": cfg}
@@ -40,8 +42,24 @@ def paired(df, exp):
             t = mu / se if se > 0 else np.nan
             star = "*" if abs(t) > 2.2 else ""
             row[m] = f"{mu:+.3g} ({t:+.1f}){star}"
+            if np.isfinite(t):
+                cells.append((len(rows), m, 2 * stats.t.sf(abs(t), len(diff) - 1)))
         rows.append(row)
+    for (r, m, _), rej in zip(cells, bh_reject([c[2] for c in cells])):
+        if rej:
+            rows[r][m] += "†"
     return pd.DataFrame(rows).rename(columns=dict(METRICS))
+
+
+def bh_reject(pvals, q=0.05):
+    """Benjamini-Hochberg: True para as hipóteses rejeitadas com FDR q."""
+    p = np.asarray(pvals)
+    order = np.argsort(p)
+    ok = p[order] <= q * np.arange(1, len(p) + 1) / len(p)
+    k = ok.nonzero()[0].max() + 1 if ok.any() else 0
+    rej = np.zeros(len(p), bool)
+    rej[order[:k]] = True
+    return rej
 
 
 def main():
@@ -55,7 +73,7 @@ def main():
     for exp in REFERENCE:
         if (df["exp"] == exp).any():
             tab = paired(df, exp)
-            out.append(f"### {exp}: diferença para a referência (t entre parênteses, * = |t| > 2,2)\n\n"
+            out.append(f"### {exp}: diferença para a referência (t entre parênteses, * = |t| > 2,2, † = BH 5%)\n\n"
                        + tab.to_markdown(index=False))
             print(f"\n=== {exp}\n" + tab.to_string(index=False))
     if args.md:
@@ -65,4 +83,6 @@ def main():
 
 
 if __name__ == "__main__":
+    assert list(bh_reject([0.01, 0.04, 0.03, 0.5])) == [True, False, False, False]
+    assert list(bh_reject([0.01, 0.02, 0.03, 0.04])) == [True] * 4
     main()
