@@ -16,8 +16,9 @@ de 15% para 11% (Broughman e Fried 2018) e smart money γ de 1 para 3 (Puri e Za
 > * **B-039.** Com γ = 3 o TVPI da referência é 3,7x, alto em relação aos retornos de VC da
 >   literatura. Leia o TVPI só como comparação entre cenários. O DPI (dinheiro de volta) depende
 >   menos da marcação a mercado.
-> * **B-001.** Os cenários de Selic mudam por quantos meses a janela de IPO fica aberta, e o ganho do
->   VC some na saída. Na v2 esse canal domina a seção 2 (ver abaixo).
+> * **B-001/B-040.** Os cenários de Selic mudam por quantos meses a janela de IPO fica aberta, e o
+>   ganho do VC some na saída (hipótese sem fonte, mas necessária: com ganho persistente o modelo vira
+>   uma firma só). A seção 2 separa os dois canais com a janela fixa (E2c/E2o).
 > * **B-027.** Em E1, E3 e E4 a configuração vale desde o burn-in: as linhas comparam regimes de
 >   longo prazo, não o mesmo boom com outra regra.
 > * **B-026.** "Recusas" conta firma-mês, não firmas.
@@ -70,15 +71,26 @@ Todos os cenários partem da mesma economia em jan/2019 (testado em `testes/test
 | Selic 4 p.p. mais baixa | **−32%** (−18,0)† | −18% (−16,7)† | −26% (−9,4)† | 0 (+1,4) | +0,73 (+6,5)† | +9% (+2,0) |
 | Fed Funds fixo na média | 0 (+1,7) | 0 (+1,3) | 0 (−0,9) | **+1,26** (+7,6)† | +0,44 (+3,0)† | **+53%** (+10,0)† |
 
-* **Os resultados da Selic não podem ser lidos como "volatilidade, não nível".** Na v2 o canal de
-  IPO domina: abrir a janela sempre derruba a produção em 30%, porque a firma que sai por IPO perde o
-  ganho de produtividade do VC (γ = 3, que some na saída). Os cenários de Selic mudam por quanto
-  tempo a janela fica aberta: fixa na média (9,83%), nunca abre e a produção sobe 50%; 4 p.p. mais
-  baixa, abre mais e a produção cai 32%. O padrão é o do canal de IPO (B-001), não o de
-  volatilidade. Com γ decaindo depois da saída (E5a, meia-vida de 36 meses), o efeito da janela
-  aberta cai para −2% (−3,3)†; com meia-vida de 120 meses (E5b), −0,7% (−2,3), sem †. **Conclusão
-  sobre a Selic suspensa** até rerodar E2 com a janela fixa (B-001) e decidir o que acontece com o
-  ganho do VC na saída.
+* **A tabela acima mistura dois canais (B-001).** A Selic decide por quantos meses a janela de IPO
+  fica aberta (Selic ≤ 7%), e a firma que sai perde o ganho de produtividade do VC (γ = 3, que some na
+  saída). Por isso "janela sempre aberta" derruba a produção em 30%, e a Selic fixa na média (a janela
+  nunca abre) a aumenta em 50%. Esses números medem o canal de saída, não os juros.
+* **Separando os canais (E2c/E2o, `resultados/analise_e2_janela.md`):** os mesmos cenários de Selic
+  com a janela fixa, em todos os cenários.
+
+  | Contrafactual | Janela sempre fechada: produção | scale-ups | TVPI | Janela sempre aberta: produção | scale-ups | TVPI | DPI |
+  |---|---|---|---|---|---|---|---|
+  | Selic fixa na média | +4% (+2,0) | 0 (−0,7) | 0 (+1,2) | +4% (+2,1) | **+23%** (+9,8)† | **+1,01** (+6,6)† | +0,75 (+4,0)† |
+  | Selic com metade da oscilação | 0 (+0,7) | 0 (−0,3) | 0 (+1,9) | +3% (+1,8) | **+15%** (+8,8)† | +0,48 (+2,9)† | +0,37 (+2,5) |
+  | Selic 4 p.p. mais baixa | 0 (+0,6) | 0 (−1,7) | 0 (+0,7) | **−16%** (−8,6)† | **−33%** (−12,7)† | −0,45 (−3,2)† | −0,60 (−4,6)† |
+
+  * **Sem saídas, a trajetória da Selic não importa**: nenhum efeito sobrevive ao BH.
+  * **Com saídas, a volatilidade da Selic importa para scale-ups e para o retorno dos fundos**, com
+    dose e resposta (metade da oscilação: +15%; nenhuma oscilação: +23% de scale-ups), mas quase não
+    muda a produção total. O nível baixo piora tudo: mais dinheiro barato vira cheques maiores (seção 3).
+  * Leitura: o efeito da Selic passa pela reciclagem de capital (saída → retorno → nova rodada). Isso
+    é resultado do modelo com a hipótese de que o ganho do VC some na saída, que é necessária para o
+    modelo ser estável (com ganho persistente a economia vira uma firma só, B-040).
 * **O juro que mais pesa no fundo é o americano, e esse resultado se mantém.** Sem o ciclo do Fed, o
   TVPI sobe +1,26 (+7,6)†, o DPI +0,44 (+3,0)† e o valor dos comuns +53% (+10,0)†, sem efeito na
   produção. O Fed Funds não mexe na janela de IPO (que depende só da Selic), então esse resultado não
@@ -118,8 +130,8 @@ Referência: prêmio de valuation κ = 1 (paga mais quando sobra dinheiro) e com
 | Cheque grande também piora o fundo ("sem trade-off") | sim | **não**: TVPI sobe, DPI não muda |
 | Sem prêmio + cheque pequeno melhora tudo | sim | **não**: produção sobe, TVPI e scale-ups caem |
 | Ciclo do Fed atinge fundo e fundador, não a economia | sim | **sim** (†) |
-| Volatilidade da Selic, não o nível | sim | **suspenso**: dominado pelo canal de IPO (B-001) |
-| Selic baixa reduz scale-ups | sim (−21%) | sim (−26%), mas com o mesmo problema da janela de IPO |
+| Volatilidade da Selic, não o nível | sim (produção) | **em parte**: só com saídas, e sobre scale-ups e retorno, não produção (E2o) |
+| Selic baixa reduz scale-ups | sim (−21%) | **sim** com a janela aberta (−33%)†; sem saídas, não |
 
 ## Validação e o que é emergente
 
@@ -143,8 +155,11 @@ Referência: prêmio de valuation κ = 1 (paga mais quando sobra dinheiro) e com
 2. **O mecanismo central é uma hipótese.** O caixa do aporte entra como renda igual para todos,
    independente do esforço. Se na vida real o caixa fosse sempre atrelado a metas, o efeito do
    "dinheiro demais" seria menor.
-3. **O ganho do VC some na saída.** Com γ = 3, essa hipótese pesa muito: é o que faz a janela de IPO
-   derrubar a produção. Os resultados de juros dependem dela (E5).
+3. **O ganho do VC some na saída.** A literatura indica o contrário (Chemmanur et al. 2011; Brav e
+   Gompers 1997), mas no modelo um ganho permanente supera o free-riding e a economia vira uma firma
+   só (B-040). Com γ = 3, essa hipótese é o que faz a janela de IPO derrubar a produção; a seção 2
+   mostra os juros com a janela fixa. E5 (ganho decaindo) cria firmas de 250 a 900 agentes, então
+   não é robustez limpa.
 4. **Retorno alto demais.** O TVPI da referência (3,7x) está acima da literatura (B-039). Um só
    parâmetro (γ) não acerta crescimento e retorno ao mesmo tempo.
 5. **Só o canal do VC.** Sem crédito, demanda, câmbio ou setor público.
@@ -172,6 +187,14 @@ python -m analise.experimentos_vc E1 E2 E3 E4 E5a E5b --seeds 12
 
 ```powershell
 python -m analise.analise_vc --md resultados/analise_vc.md
+```
+
+```powershell
+python -m analise.experimentos_vc E2c E2o --seeds 12 --out resultados/resultados_e2_janela.csv
+```
+
+```powershell
+python -m analise.analise_vc resultados/resultados_e2_janela.csv --md resultados/analise_e2_janela.md
 ```
 
 ```powershell
