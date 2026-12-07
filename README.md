@@ -79,6 +79,11 @@ uso do visualizador (não os dados). Para desligar: `python -m rerun analytics d
   coortes com juros estáveis. Sem isso o VC só transfere caixa e o TVPI fica em 0,36x.
 * **Mesma economia inicial.** O burn-in usa sempre os juros de jan/2019, em todo cenário. Só a
   trajetória posterior muda, então as diferenças entre cenários não vêm de economias iniciais distintas.
+  Isso vale para E2 e para `kappa` (no burn-in não há prêmio). Cláusulas (E1), tamanho do cheque `f`
+  (E3), piso do fundador e `rho` (E4) valem desde o primeiro mês do burn-in: cada configuração chega a
+  jan/2019 com outra economia (semente 3: 253 firmas com `wa`, 234 com `ratchet`). Nesses
+  experimentos a semente só iguala θ e a rede de amigos; o que se compara são regimes de longo prazo,
+  e o pareamento quase não reduz a variância. Testado em `test_determinismo.py`.
 * **Ganho pós-saída.** `gamma_half_life` (meses) faz o ganho do VC decair após IPO/M&A em vez de
   sumir. O padrão 0 (some na saída) é o usado nos resultados. E5 mostra que a conclusão sobre o IPO
   não depende disso.
