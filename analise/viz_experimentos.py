@@ -138,7 +138,7 @@ def main():
     ap.add_argument("csv", nargs="?", default="resultados/resultados_vc.csv")
     ap.add_argument("--out", default=os.path.join("figuras", "experimentos_3d.html"))
     args = ap.parse_args()
-    df = pd.read_csv(args.csv)
+    df = pd.read_csv(args.csv).drop(columns="commit", errors="ignore")  # coluna de texto (versão do código)
     agg, _ = aggregate(df)
     figs = [f for f in (fig_tradeoffs(agg), fig_clause_cube(agg), fig_fund_landscape(agg), fig_counterfactuals(df)) if f]
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
