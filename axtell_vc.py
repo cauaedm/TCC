@@ -178,7 +178,7 @@ def simulate_vc(seed=0, observer=None, **kw):
             keys = [None] + list(cand)
             e, U = best_effort_vc(theta[i], opts, p)
             k = int(U.argmax())
-            if U_last[i] >= U[k] and f in members:
+            if U_last[i] >= U[k]:  # members[f] ainda existe aqui (discard não apaga a firma)
                 target, new_e = f, effort[i]
             else:
                 target, new_e = keys[k], e[k]
