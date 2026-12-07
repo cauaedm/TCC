@@ -42,6 +42,7 @@ Referências marcadas "não" foram listadas de memória e precisam ser conferida
 | Fundador recusa rodada abaixo de um piso | `founder_floor = 0.11` (antes 0,15) | Broughman e Fried (2018): em 652 IPOs com VC, o poder de voto médio dos fundadores no IPO é 11,1% (6,3% três anos depois). Fundadores aceitam ficar abaixo de 15% com frequência. Ressalva: no modelo o piso vale para todos os comuns (equipe), não só o fundador | âncora da fonte para o nível; o mecanismo de recusa segue sem fonte (B-038) | sim (Tabela 5, Painel A) |
 | Tamanho mínimo para a primeira rodada | `s_min = 5` | Puri e Zarutskie (2012): firmas recebem o primeiro VC com 21,1 empregados em média (ano 0), contra 22,2 no grupo pareado sem VC. Precisa de uma regra que converta agentes do modelo em empregados | escala de referência; valor sem base | sim (Tabela IV da versão NBER) |
 | Smart money: firma investida produz mais | `gamma = 3`, calibrado em `analise/calibracao_gamma.py` | mecanismo: Hellmann e Puri (2002); Chemmanur, Krishnan e Nandy (2011), em que a produtividade sobe nas duas primeiras rodadas e depois fica constante. Alvo empírico não circular: Puri e Zarutskie (2012), Tabela IV, com o emprego indo de 21,1 para 75,9 em 5 anos com VC e de 22,2 para 27,8 sem VC (B-037) | estimado com alvo da fonte (alvo 2,87; γ = 3 dá 3,17 ± 0,67 com 12 sementes; γ = 1 é rejeitado) | parcial: Puri e Zarutskie sim; Chemmanur et al. só pelo resumo |
+| Ganho do VC depois da saída (IPO/M&A) | `gamma_half_life`: 0 (some na saída) nos resultados v1 e v2 | Chemmanur, Krishnan e Nandy (2011): a vantagem de produtividade das investidas cresce por 4 anos após o aporte "e continua até a saída" (p. 3), e a produtividade média dobra após o aporte (Tabela 3, Painel A); Brav e Gompers (1997): IPOs com VC não têm desempenho anormal negativo no longo prazo, ao contrário dos IPOs pequenos sem VC. Nenhuma das fontes mostra perda do ganho na saída | o valor 0 **não tem base**; a fonte é compatível com ganho persistente (B-001) | sim (Chemmanur et al., versão de trabalho); Brav e Gompers só pelo resumo |
 | Janela de IPO depende dos juros | Selic ≤ 7% | mecanismo: Lerner (1994); Lowry (2003); Ritter e Welch (2002). Para o Brasil, só imprensa (último IPO na B3 em 2021; analistas falam em juros de um dígito, ~9%), sem artigo | mecanismo; limiar **sem base** (estimar com os IPOs da B3 x Selic, 2004–2025) | não |
 | Probabilidade de M&A | `q_ma = 0.0043`/mês (antes 0,01) | Cochrane (2005): ~10% das rodadas vão a IPO **ou** aquisição por ano nos primeiros anos (§7.1); no destino final, 21,4% IPO e 20,4% aquisição (Tabela 1). Só aquisição: ~5%/ano, ou ~0,4%/mês. Aplicado em 2026-12-07 (B-036) | base | sim |
 | Valor mínimo para IPO | `V_ipo = 800` | — | **sem base** | — |
@@ -63,7 +64,7 @@ Referências marcadas "não" foram listadas de memória e precisam ser conferida
   LeBaron (orgs.), *Handbook of Computational Economics*, v. 4. (A versão de 2013 é o working paper.)
 * Benjamini, Y.; Hochberg, Y. (1995). Controlling the false discovery rate. *JRSS B*, 57(1).
 * Chemmanur, T.; Krishnan, K.; Nandy, D. (2011). How does venture capital financing improve
-  efficiency in private firms? *Review of Financial Studies*, 24(12), 4037–4090. Citação conferida; só o resumo.
+  efficiency in private firms? *Review of Financial Studies*, 24(12), 4037–4090. Conferido na versão de trabalho.
 * Clauset, A.; Shalizi, C.; Newman, M. (2009). Power-law distributions in empirical data. *SIAM Review*, 51(4).
 * Furtado, B.; Eberhardt, I. Replicação de Axtell (2013) para Belo Horizonte. IPEA; código no
   CoMSES Net, modelo 4948. (Título exato a conferir.)
@@ -99,5 +100,8 @@ Referências marcadas "não" foram listadas de memória e precisam ser conferida
 * Metrick, A.; Yasuda, A. (2010). *Venture Capital and the Finance of Innovation*, 2ª ed. Wiley.
 * Ritter, J.; Welch, I. (2002). A review of IPO activity, pricing, and allocations. *Journal of
   Finance*, 57(4).
+* Brav, A.; Gompers, P. (1997). Myth or reality? The long-run underperformance of initial public
+  offerings: evidence from venture and nonventure capital-backed companies. *Journal of Finance*,
+  52(5), 1791–1821. Citação conferida; só o resumo.
 * Carta. Dilution by round (posts de dados, carta.com/data, 2023–2025). Dado de plataforma, não é artigo.
 * Damodaran, A. Country risk premiums (ctryprem), pages.stern.nyu.edu/~adamodar. Planilha atualizada duas vezes por ano.
