@@ -22,7 +22,7 @@ Detalhes de cada crítica no relatório da rodada em que foi criada (`banca/AAAA
 | B-015 | menor | corrigida 2026-12-07 | `RESULTADOS.md` §3 | Texto em segunda pessoa ("que você descreveu") |
 | B-016 | menor | corrigida 2026-12-07 | `requirements.txt` | Faltavam `tabulate` (pandas `to_markdown`) e `scipy` |
 | B-017 | importante | decisão do autor (REQUER RERODAR tudo) | `axtell_vc.py:173,268` | Um único gerador aleatório para ativação e M&A: depois de 2019 os cenários consomem números diferentes e o pareamento por semente só preserva o burn-in. Geradores separados reduziriam a variância das diferenças |
-| B-018 | menor | aberta | `axtell_vc.py:348-351` | O teste "sem VC volta ao Axtell furtado: tamanho médio ~3,5" dá 2,81 e passa só porque a faixa é 2,4–4,5; a extensão não reduz ao modelo replicado (U_last começa em 0, 4% de ativação) |
+| B-018 | menor | corrigida 2026-12-07 | `axtell_vc.py:348-351` | O teste "sem VC volta ao Axtell furtado: tamanho médio ~3,5" dá 2,81 e passa só porque a faixa é 2,4–4,5; a extensão não reduz ao modelo replicado. Causa medida: ativação de 4% (com act=1.0 dá 3,53); comentário corrigido e faixa 2,6–3,0 |
 | B-019 | importante | corrigida 2026-12-07 (REQUER RERODAR E1–E5) | `axtell_vc.py:208-211` | `cash == 0.0` exato: o resíduo de ponto flutuante (~1e-14, em 46% dos casos) pagava um mês extra de salários sem dinheiro |
 | B-020 | menor | corrigida 2026-12-07 | `axtell_vc.py:81` | Docstring de `rate_path` errada sobre quais cenários mantêm a média |
 | B-021 | importante | decisão do autor (muda E1–E5) | `axtell_vc.py:9,171`, `README.md` | Múltiplo de Gordon com Selic nominal sobre produção real: em 2022, m = 5,6 (nominal) contra 9,1 (real) |
@@ -31,3 +31,9 @@ Detalhes de cada crítica no relatório da rodada em que foi criada (`banca/AAAA
 | B-024 | menor | aberta | `axtell_vc.py:173` | Ativação com reposição: na segunda ativação no mês, "ficar" compara com `U_last` da firma anterior |
 | B-025 | menor | corrigida 2026-12-07 | `experimentos_vc.py:10` | Uso documentado sem E5a/E5b |
 | B-026 | importante | aberta (nota adicionada; muda métrica) | `axtell_vc.py:218-233`, `RESULTADOS.md` §1 | "Recusas" conta firma-mês: semente 1, 102 recusas de 5 firmas (uma com 49 meses). "2,5 a 3x mais recusas" mede duração |
+| B-027 | importante | aberta (README corrigido; decisão do autor) | `axtell_vc.py:139`, `README.md`, `analise_vc.py` | Cláusulas (E1), `f` (E3), piso e `rho` (E4) valem desde o burn-in: cada configuração chega a 2019 com outra economia. "Mesma economia inicial" e o pareamento só valem para E2 e `kappa` |
+| B-028 | menor | corrigida 2026-12-07 | `test_determinismo.py` | Não havia teste de que os cenários compartilham o burn-in (base do pareamento do E2) |
+| B-029 | menor | corrigida 2026-12-07 | `analise_vc.py:81`, `RESULTADOS.md:5` | Texto ainda dizia "t acima de 2,2 ~ 5%" depois da B-022 |
+| B-030 | menor | aberta (decisão do autor) | `axtell_vc.py:138,269` | Burn-in de 2.000 meses com Selic de 6,5%, abaixo do limiar de IPO de 7%: a economia de partida é a de janela de IPO sempre aberta |
+| B-031 | menor | aberta | `figuras_vc.py:37,45` | Correlação de 0,86 com n = 7 e as duas séries normalizadas por 2019: o ponto (0, 0) é forçado, sem IC nem p |
+| B-032 | menor | aberta | `axtell_vc.py:322-346` | Na mesma tabela, TVPI/DPI/comuns usam só coortes de 2019+, mas recusas, down rounds e overhang incluem firmas investidas no burn-in |
