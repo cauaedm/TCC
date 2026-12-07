@@ -207,7 +207,8 @@ def simulate_vc(seed=0, observer=None, **kw):
                 for g, E in E_firm.items()}
         for g, d in vc.items():
             d["cash"] = max(0.0, d["cash"] - d["burn"])
-            if d["cash"] == 0.0:
+            if d["cash"] <= 1e-9 * d["burn"]:  # tolerância: I - T*(I/T) em ponto flutuante sobra ~1e-14
+                d["cash"] = 0.0
                 d["burn"] = 0.0  # sem caixa: corta a folha (demissões)
 
         B = p["B0"] * math.exp(-p["eta_selic"] * (r - s_ref) - p["eta_ff"] * (FF[t] - ff_ref))

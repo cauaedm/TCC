@@ -17,6 +17,10 @@ Tabelas completas: `analise_vc.md`. Dados brutos: `resultados_vc.csv`.
 > (t = 0,8) em vez de +17,8% (t = 3,9), e Selic −4 p.p. dá −1,9% (t = −0,2) em vez de −13,4%.
 > O efeito da seção 2 parece vir do canal de IPO, não da volatilidade. (B-001, REQUER RERODAR E2)
 > (4) IPO: em E5b o DPI sobe só +0,03 (t = 1,0); em E5a os scale-ups caem −0,19 (t = −2,5). (B-010)
+> (5) `resultados_vc.csv` foi gerado antes da correção B-019 (firma com caixa residual de ~1e-14
+> recebia um mês extra de salários). O código atual não reproduz o CSV: REQUER RERODAR E1–E5.
+> (6) "Recusas" conta firma-mês, não firmas: na semente 1, 102 recusas vêm de 5 firmas (uma
+> recusa 49 meses seguidos). O "2,5 a 3 vezes mais recusas" da seção 1 mede duração, não frequência. (B-026)
 
 ## Achado central
 
