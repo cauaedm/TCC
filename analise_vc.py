@@ -2,7 +2,7 @@
 
 As configurações usam as mesmas sementes, então a diferença é tirada semente a semente (mesma
 economia sorteada). Mostra média da diferença, erro padrão e t = média / ep. |t| > 2,2 (11 graus de
-liberdade) ~ significativo a 5%. Com muitas comparações, olhe o padrão e não um t isolado:
+liberdade) ~ significativo a 5%; o * usa o p bicaudal com os graus de liberdade de cada célula. Com muitas comparações, olhe o padrão e não um t isolado:
 † marca o que sobrevive a Benjamini-Hochberg (FDR 5%) entre todas as células do experimento.
 
 Uso: python analise_vc.py [resultados_vc.csv] [--md analise_vc.md]
@@ -40,10 +40,10 @@ def paired(df, exp):
             diff = (g[m] - ref[m]).dropna()
             mu, se = diff.mean(), diff.std(ddof=1) / np.sqrt(len(diff))
             t = mu / se if se > 0 else np.nan
-            star = "*" if abs(t) > 2.2 else ""
-            row[m] = f"{mu:+.3g} ({t:+.1f}){star}"
+            pval = 2 * stats.t.sf(abs(t), len(diff) - 1)  # g.l. = sementes pareadas - 1 (não fixo em 11)
+            row[m] = f"{mu:+.3g} ({t:+.1f}){'*' if pval < 0.05 else ''}"
             if np.isfinite(t):
-                cells.append((len(rows), m, 2 * stats.t.sf(abs(t), len(diff) - 1)))
+                cells.append((len(rows), m, pval))
         rows.append(row)
     for (r, m, _), rej in zip(cells, bh_reject([c[2] for c in cells])):
         if rej:
@@ -73,7 +73,7 @@ def main():
     for exp in REFERENCE:
         if (df["exp"] == exp).any():
             tab = paired(df, exp)
-            out.append(f"### {exp}: diferença para a referência (t entre parênteses, * = |t| > 2,2, † = BH 5%)\n\n"
+            out.append(f"### {exp}: diferença para a referência (t entre parênteses, * = p < 5%, † = BH 5%)\n\n"
                        + tab.to_markdown(index=False))
             print(f"\n=== {exp}\n" + tab.to_string(index=False))
     if args.md:
