@@ -70,14 +70,18 @@ BASE = dict(
 def load_rates():
     """Selic meta (BCB, série 432) e Fed Funds (FRED), médias mensais de jan/2019 a nov/2026."""
     sel = defaultdict(list)
-    for x in json.load(open(os.path.join(DADOS, "bcb_selic_meta_432.json"))):
-        d, m, y = x["data"].split("/")
-        sel[(int(y), int(m))].append(float(x["valor"]) / 100)
+    with open(os.path.join(DADOS, "bcb_selic_meta_432.json"), encoding="utf-8") as fh:
+        for x in json.load(fh):
+            d, m, y = x["data"].split("/")
+            sel[(int(y), int(m))].append(float(x["valor"]) / 100)
     ff = {}
-    for r in csv.DictReader(open(os.path.join(DADOS, "fred_fedfunds.csv"))):
-        y, m = int(r["observation_date"][:4]), int(r["observation_date"][5:7])
-        ff[(y, m)] = float(r["FEDFUNDS"]) / 100
+    with open(os.path.join(DADOS, "fred_fedfunds.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            y, m = int(r["observation_date"][:4]), int(r["observation_date"][5:7])
+            ff[(y, m)] = float(r["FEDFUNDS"]) / 100
     months = [(y, m) for y in range(2019, 2027) for m in range(1, 13) if (y, m) <= (2026, 11)]
+    falta = [k for k in months if not sel[k] or k not in ff]  # B-044: mês sem dado viraria NaN calado
+    assert not falta, f"meses sem Selic ou Fed Funds em {DADOS}: {falta}"
     return months, np.array([np.mean(sel[k]) for k in months]), np.array([ff[k] for k in months])
 
 
