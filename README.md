@@ -123,7 +123,10 @@ Cada decisão e a fonte que a sustenta, ou a falta dela, estão em [`REFERENCIAS
   VC em 5 anos (`python calibracao_gamma.py --seeds 12`: γ = 1 dá 1,73 ± 0,25; γ = 2 dá 3,73 ± 0,85;
   γ = 3 dá 3,17 ± 0,67). Antes γ = 1 era calibrado pelo TVPI (~1,8x), o resultado estudado, o que era
   circular. Com γ = 3 o TVPI do cenário real sobe para 3,7x (v2, 12 sementes): acima dos retornos da
-  literatura, ver B-039.
+  literatura, ver B-039. **Aviso (B-041, 2026-12-08):** esses números contavam firmas com VC que já
+  tinham saído (IPO/M&A) antes dos 5 anos, ~75% dos pares. Sem elas (4 sementes, ~20 pares): γ = 1 dá
+  1,04 ± 0,23; γ = 2 dá 1,88 ± 0,73; γ = 3 dá 5,72 ± 2,94. A calibração precisa ser rerodada com mais
+  sementes antes de manter γ = 3.
 * **Mesma economia inicial.** O burn-in usa sempre os juros de jan/2019, em todo cenário. Só a
   trajetória posterior muda, então as diferenças entre cenários não vêm de economias iniciais distintas.
   Isso vale para E2 e para `kappa` (no burn-in não há prêmio). Cláusulas (E1), tamanho do cheque `f`
