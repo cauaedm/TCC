@@ -53,7 +53,8 @@ def code_version():
     git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True,
                                     cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
     rev = git("rev-parse", "--short", "HEAD") or "sem-git"
-    return rev + ("-sujo" if git("status", "--porcelain", "--", "*.py") else "")
+    # ":/" = pathspec a partir da raiz: com cwd em analise/, "*.py" só via analise/ (B-042)
+    return rev + ("-sujo" if git("status", "--porcelain", "--", ":/*.py") else "")
 
 
 def label(cfg):
