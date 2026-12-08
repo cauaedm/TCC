@@ -76,7 +76,9 @@ Todos os cenários partem da mesma economia em jan/2019 (testado em `testes/test
   saída). Por isso "janela sempre aberta" derruba a produção em 30%, e a Selic fixa na média (a janela
   nunca abre) a aumenta em 50%. Esses números medem o canal de saída, não os juros.
 * **Separando os canais (E2c/E2o, `resultados/analise_e2_janela.md`):** os mesmos cenários de Selic
-  com a janela fixa, em todos os cenários.
+  com a janela fixa, em todos os cenários. Gerados no commit `d58006a`, não no `de4915e` da v2: entre
+  os dois, `modelo/` só mudou imports, caminho dos dados e docstring (`git diff -M de4915e d58006a --
+  '*.py'`), então a simulação é a mesma (B-046).
 
   | Contrafactual | Janela sempre fechada: produção | scale-ups | TVPI | Janela sempre aberta: produção | scale-ups | TVPI | DPI |
   |---|---|---|---|---|---|---|---|
