@@ -58,10 +58,15 @@ Todas as linhas abaixo mantêm `wa`, exceto onde diz ratchet (corrige B-009).
   "evitar down round" que a imprensa registrou no Brasil em 2022, e o modelo não foi calibrado para
   isso. Como recusas contam firma-mês (B-026), o resultado mede também quanto tempo as firmas ficam
   presas, não só quantas recusam.
+  **Aviso (B-050, 2026-12-09):** até o commit `5c77d0a` a recusa era contada mesmo quando o fundo não
+  tinha orçamento para a rodada. Corrigido; a trajetória não muda, mas a contagem sim: com 4
+  sementes, o efeito da ratchet sobre recusas cai de +75 para +40 firma-mês. Os números de recusas
+  desta seção (v2) **REQUEREM RERODAR** E1/E4.
 
 ## 2. Qual indicador o governo deve controlar?
 
-Todos os cenários partem da mesma economia em jan/2019 (testado em `testes/test_determinismo.py`).
+Os cenários de E2 (e os de E2o) partem da mesma economia em jan/2019 (testado em
+`testes/test_determinismo.py`); os de E2c partem de outra, comum a eles (B-049).
 
 | Contrafactual (2019–2026) | Produção | Bem-estar | Scale-ups | TVPI | DPI | Valor dos comuns |
 |---|---|---|---|---|---|---|
@@ -86,7 +91,10 @@ Todos os cenários partem da mesma economia em jan/2019 (testado em `testes/test
   | Selic com metade da oscilação | 0 (+0,7) | 0 (−0,3) | 0 (+1,9) | +3% (+1,8) | **+15%** (+8,8)† | +0,48 (+2,9)† | +0,37 (+2,5) |
   | Selic 4 p.p. mais baixa | 0 (+0,6) | 0 (−1,7) | 0 (+0,7) | **−16%** (−8,6)† | **−33%** (−12,7)† | −0,45 (−3,2)† | −0,60 (−4,6)† |
 
-  * **Sem saídas, a trajetória da Selic não importa**: nenhum efeito sobrevive ao BH.
+  * **Sem IPO, a trajetória da Selic não importa**: nenhum efeito sobrevive ao BH. (Com a janela
+    fechada o M&A continua, DPI de 0,26 na referência; e a janela fica fechada também no burn-in,
+    então E2c parte de outra economia em jan/2019, com produção de ~3.060 contra ~1.490 em E2o.
+    Compare E2c só por dentro, não com E2/E2o; B-049, testado em `testes/test_determinismo.py`.)
   * **Com saídas, a volatilidade da Selic importa para scale-ups e para o retorno dos fundos**, com
     dose e resposta (metade da oscilação: +15%; nenhuma oscilação: +23% de scale-ups), mas quase não
     muda a produção total. O nível baixo piora tudo: mais dinheiro barato vira cheques maiores (seção 3).

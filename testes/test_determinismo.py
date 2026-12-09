@@ -32,7 +32,9 @@ def test_cenarios_compartilham_burn_in():
     for cfg in (dict(scenario="selic_const"), dict(scenario="selic_low"), dict(ipo_selic=1.0), dict(kappa=3.0)):
         assert same(simulate_vc(**kw, **cfg)[0]), cfg
     assert not same(simulate_vc(**kw, antidilution="ratchet")[0])
-    print("ok: E2 e kappa partem da mesma economia; cláusulas mudam o burn-in")
+    # B-049: janela sempre fechada (E2c) fecha também no burn-in (Selic 6,5% <= 7%): outra economia
+    assert not same(simulate_vc(**kw, ipo_selic=-1.0)[0])
+    print("ok: E2 e kappa partem da mesma economia; cláusulas e E2c mudam o burn-in")
 
 
 if __name__ == "__main__":
