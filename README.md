@@ -117,10 +117,15 @@ Cada decisão e a fonte que a sustenta, ou a falta dela, estão em [`REFERENCIAS
 * **Oferta de capital.** `log(VC Brasil) = 1,29 − 0,049·Selic − 0,334·FedFunds + 0,226·t`
   (Dealroom, BCB e FRED, 2017 a 2025, n = 9, R² = 0,79). Frágil, mas é o que os dados públicos permitem.
   O modelo usa só as semi-elasticidades dos juros: a tendência (+0,226/ano) fica de fora de B(t).
-* **Valor da firma.** Múltiplo de Gordon `m = 1/(Selic + 4%)`.
+* **Valor da firma.** Múltiplo de Gordon `m = 1/(Selic + 4%)`. **Aviso (B-048, 2026-12-09):** a
+  taxa é anual e a produção `O` é mensal, então `V = m·O` vale ~9,5 meses de produção (Selic 6,5%),
+  não 9,5 anos como no Gordon com fluxo anual (seria `12·m`). Com isso o aporte é ~2,4 meses de
+  produção e o caixa queimado em 18 meses soma ~13% à renda da firma; com `12·m` seriam ~160%. `B0`,
+  `V_ipo` e `rho` foram fixados nessa escala. Decisão do autor: declarar `m` como "meses de produção"
+  (sem Gordon) ou usar `12·m` e reescalar os três.
 * **Smart money.** Uma firma investida produz com `b·(1+γ)`, γ = 3. Calibrado por um alvo externo:
   em Puri e Zarutskie (2012, Tabela IV), firmas com VC crescem 2,87 vezes mais que firmas pareadas sem
-  VC em 5 anos (`python calibracao_gamma.py --seeds 12`: γ = 1 dá 1,73 ± 0,25; γ = 2 dá 3,73 ± 0,85;
+  VC em 5 anos (`python -m analise.calibracao_gamma --seeds 12`: γ = 1 dá 1,73 ± 0,25; γ = 2 dá 3,73 ± 0,85;
   γ = 3 dá 3,17 ± 0,67). Antes γ = 1 era calibrado pelo TVPI (~1,8x), o resultado estudado, o que era
   circular. Com γ = 3 o TVPI do cenário real sobe para 3,7x (v2, 12 sementes): acima dos retornos da
   literatura, ver B-039. **Aviso (B-041, 2026-12-08):** esses números contavam firmas com VC que já
