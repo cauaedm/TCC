@@ -237,11 +237,11 @@ def simulate_vc(seed=0, observer=None, **kw):
             if down:
                 phi_old = min(0.95, phi_old * antidilution_factor(p["antidilution"], d["last_post"], V_pre, I))
             phi_new = phi_old * (1 - f_) + f_
+            if I > budget:  # sem dinheiro não há oferta, logo não há recusa (B-050)
+                continue
             if 1 - phi_new < p["founder_floor"]:
                 n_refused += 1
                 ev["refused"].append(g)
-                continue
-            if I > budget:
                 continue
             budget -= I
             invested_t += I
